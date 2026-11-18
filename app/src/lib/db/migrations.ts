@@ -67,6 +67,11 @@ const MIGRATIONS: readonly string[] = [
     )
   );
   `,
+  // Optional display name, such as "Nora Haddad". Published to ENS as the
+  // `name` and `alias` text records. NULL means none was set.
+  `
+  ALTER TABLE users ADD COLUMN display_name TEXT;
+  `,
 ];
 
 export function migrate(db: Db): void {

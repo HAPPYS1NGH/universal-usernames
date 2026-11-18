@@ -70,7 +70,8 @@ Step 6 is the problem the rest of the workshop solves.
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Start the app in development mode |
-| `pnpm db:seed` | Create demo traders (skips ones that exist) |
+| `pnpm db:seed` | Create demo traders. Existing ones keep their trades, but get their display name and avatar reset |
+| `pnpm user:display-name <username> "<name>"` | Set the display name a user's ENS name shows. An empty name clears it |
 | `pnpm test` | Run the unit tests |
 | `pnpm check` | Lint, typecheck and test |
 | `pnpm --filter app build` | Production build (`output: "standalone"`) |
@@ -116,16 +117,17 @@ curl -s http://localhost:3000/api/ens/hodl-queen
 ```json
 {
   "name": "hodl-queen",
+  "displayName": "Maya Okafor",
   "address": "0xC4E135d0B6F041DFB342cf94E0C4123f7304cb5e",
   "texts": {
     "description": "Rank #1 on Tradepit · +25.6% PnL",
     "url": "http://localhost:3000/u/hodl-queen",
-    "avatar": "http://localhost:3000/api/avatar/hodl-queen"
+    "avatar": "http://localhost:3000/api/avatar/hodl-queen?v=1793773208716"
   }
 }
 ```
 
-Your seeded wallets have their own addresses, and PnL moves with the ETH price, so your output will differ.
+Your seeded wallets have their own addresses, and PnL moves with the ETH price, so your output will differ. `displayName` is `null` until the user has one (`pnpm user:display-name`).
 
 | Response | When |
 | --- | --- |

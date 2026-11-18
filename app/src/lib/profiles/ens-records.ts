@@ -6,6 +6,8 @@ import type { PublicProfile } from "./public-profile";
 // this exact shape, so change it only together with the gateway.
 export type EnsRecords = {
   name: string;
+  // null when the user hasn't set one. The gateway reads only name, address and texts.
+  displayName: string | null;
   address: Address;
   texts: {
     description: string;
@@ -26,6 +28,7 @@ export function buildEnsRecords(profile: PublicProfile, site: { brand: string; a
   const description = profile.pnlPercent === null ? rank : `${rank} · ${formatPercent(profile.pnlPercent)} PnL`;
   return {
     name: profile.username,
+    displayName: profile.displayName,
     address: profile.address,
     texts: {
       description,

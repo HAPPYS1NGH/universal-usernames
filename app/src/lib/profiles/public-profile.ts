@@ -1,4 +1,5 @@
 import { getAddress, type Address } from "viem";
+import { getDisplayName } from "@/lib/accounts/accounts";
 import { getAvatarChoice, type AvatarChoice } from "@/lib/avatars/avatar-store";
 import type { Db } from "@/lib/db/connection";
 import { getLeaderboard } from "@/lib/portfolio/portfolio-queries";
@@ -8,6 +9,7 @@ import { getWalletAddress } from "@/lib/wallet/embedded-wallet";
 // public anyway, so nothing private (keys, cash, trades) belongs here.
 export type PublicProfile = {
   username: string;
+  displayName: string | null;
   address: Address;
   rank: number;
   traderCount: number;
@@ -26,6 +28,7 @@ export function getPublicProfile(db: Db, username: string, priceCents: number): 
 
   return {
     username: entry.username,
+    displayName: getDisplayName(db, entry.username),
     address: getAddress(address),
     rank: entry.rank,
     traderCount: leaderboard.length,

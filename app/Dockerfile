@@ -12,12 +12,14 @@ COPY app ./app
 WORKDIR /repo/app
 RUN pnpm build
 # The standalone server doesn't serve .next/static or public itself, so copy
-# them in. Also bundle the seed script, so `node scripts/seed.cjs` runs without
-# tsx, and link the traced better-sqlite3 where the bundle can require it.
+# them in. Also bundle the seed and display-name scripts, so `node scripts/seed.cjs`
+# runs without tsx, and link the traced better-sqlite3 where the bundle can require it.
 RUN cp -r .next/static .next/standalone/app/.next/static \
  && if [ -d public ]; then cp -r public .next/standalone/app/public; fi \
  && pnpm exec esbuild scripts/seed.ts --bundle --platform=node --format=cjs \
       --external:better-sqlite3 --outfile=.next/standalone/app/scripts/seed.cjs \
+ && pnpm exec esbuild scripts/set-display-name.ts --bundle --platform=node --format=cjs \
+      --external:better-sqlite3 --outfile=.next/standalone/app/scripts/set-display-name.cjs \
  && cd .next/standalone/app/node_modules \
  && ln -s ../../node_modules/.pnpm/better-sqlite3@*/node_modules/better-sqlite3 better-sqlite3
 

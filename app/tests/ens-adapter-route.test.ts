@@ -1,5 +1,6 @@
 import { getAddress } from "viem";
 import { beforeAll, describe, expect, it, vi } from "vitest";
+import { setDisplayName } from "@/lib/accounts/accounts";
 import { GET as getAvatar } from "@/app/api/avatar/[label]/route";
 import { GET as getEnsRecords } from "@/app/api/ens/[label]/route";
 import { saveAvatarPhoto, saveEmojiAvatar } from "@/lib/avatars/avatar-store";
@@ -49,6 +50,7 @@ describe("GET /api/ens/{label}", () => {
     const address = getWalletAddress(getDb(), happyId);
     expect(await response.json()).toEqual({
       name: "happy",
+      displayName: null,
       address: getAddress(address as string),
       texts: {
         description: "Rank #1 on Tradepit · +2.5% PnL",
@@ -64,6 +66,14 @@ describe("GET /api/ens/{label}", () => {
 
     const records = (await (await requestEns("foxy")).json()) as { texts: { avatar: string } };
     expect(records.texts.avatar).toBe("http://localhost:3000/api/avatar/foxy?v=1700000000000");
+  });
+
+  it("returns the display name once the user sets one", async () => {
+    createTestUser(getDb(), "nora");
+    setDisplayName(getDb(), "nora", "  Nora Haddad ");
+
+    const records = (await (await requestEns("nora")).json()) as { displayName: string | null };
+    expect(records.displayName).toBe("Nora Haddad");
   });
 
   it("returns 404 for an unknown username", async () => {

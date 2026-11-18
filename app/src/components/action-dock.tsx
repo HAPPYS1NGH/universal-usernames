@@ -7,7 +7,7 @@ export function ActionDock({ children }: { children: ReactNode }) {
   return (
     <>
       <div aria-hidden className="h-16" />
-      <div className="fixed inset-x-0 bottom-[calc(var(--inset-bottom)+5.5rem)] z-20 mx-auto flex w-full max-w-app gap-2.5 px-5">
+      <div className="fixed inset-x-0 bottom-[calc(var(--inset-bottom)+4.75rem)] z-20 mx-auto flex w-full max-w-app gap-2.5 px-5">
         {children}
       </div>
     </>

@@ -33,19 +33,17 @@ export function TradeIcon(props: IconProps) {
 export function WalletIcon(props: IconProps) {
   return (
     <StrokeIcon {...props}>
-      <path d="M17 8V6a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3" />
-      <rect x="3" y="8" width="18" height="12" rx="3" />
-      <path d="M16.5 14h.01" strokeWidth={3} />
+      <path d="M18 7.5V6a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-6.5a3 3 0 0 0-3-3H6" />
+      <circle cx="16.5" cy="13.75" r="1.1" fill="currentColor" stroke="none" />
     </StrokeIcon>
   );
 }
 
-export function TrophyIcon(props: IconProps) {
+// A podium: the leaderboard is about places, not prizes.
+export function PodiumIcon(props: IconProps) {
   return (
     <StrokeIcon {...props}>
-      <path d="M8 4h8v5a4 4 0 0 1-8 0z" />
-      <path d="M16 6h3v1a3 3 0 0 1-3 3M8 6H5v1a3 3 0 0 0 3 3" />
-      <path d="M12 13v7M8 20h8" />
+      <path d="M3 20v-7a1 1 0 0 1 1-1h5V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v8h5a1 1 0 0 1 1 1v5z" />
     </StrokeIcon>
   );
 }
@@ -176,14 +174,6 @@ export function ClockIcon(props: IconProps) {
     <StrokeIcon {...props}>
       <circle cx="12" cy="12" r="8.25" />
       <path d="M12 7.5V12l3 2" />
-    </StrokeIcon>
-  );
-}
-
-export function SendIcon(props: IconProps) {
-  return (
-    <StrokeIcon {...props}>
-      <path d="M12 19V5M6 11l6-6 6 6" />
     </StrokeIcon>
   );
 }

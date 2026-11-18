@@ -1,7 +1,6 @@
 import type { SessionUser } from "@/lib/auth/session";
 import type { AvatarChoice } from "@/lib/avatars/avatar-store";
 import { brandName } from "@/lib/config";
-import { ensNameFor } from "@/lib/profiles/ens-name";
 import { BrandMark } from "./brand-mark";
 import { GuestNavLink, HomeLink } from "./nav-links";
 import { SignedInHeader } from "./signed-in-header";
@@ -13,8 +12,7 @@ type SiteHeaderProps = {
 };
 
 // Top bar of the phone screen. Signed in, it shows who you are, like the Aave
-// app's home: your avatar and name open your profile, and the line under the
-// name is your ENS name when the app has one. Signed out, it shows the brand.
+// app's home: your avatar and name open your profile. Signed out, the brand.
 export function SiteHeader({ user, avatar }: SiteHeaderProps) {
   const brand = brandName();
 
@@ -25,9 +23,6 @@ export function SiteHeader({ user, avatar }: SiteHeaderProps) {
           <SignedInHeader
             username={user.username}
             face={avatarFace(user.username, avatar)}
-            subline={ensNameFor(user.username)}
-            brand={brand}
-            mark={<BrandMark className="size-3.5" />}
           />
         ) : (
           <>

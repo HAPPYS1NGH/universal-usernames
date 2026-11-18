@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { TradeIcon, TrophyIcon, WalletIcon } from "./icons";
+import { PodiumIcon, TradeIcon, WalletIcon } from "./icons";
 
 const TABS = [
   { href: "/trade", label: "Trade", Icon: TradeIcon },
   { href: "/wallet", label: "Wallet", Icon: WalletIcon },
-  { href: "/leaderboard", label: "Leaderboard", Icon: TrophyIcon },
+  { href: "/leaderboard", label: "Leaderboard", Icon: PodiumIcon },
 ];
 
 export const TAB_PATHS = TABS.map((tab) => tab.href);
@@ -23,11 +23,11 @@ export function TabBar() {
       aria-label="Main"
       className="pointer-events-none fixed inset-x-0 bottom-0 z-20 mx-auto w-full max-w-app px-5 pb-[calc(0.5rem_+_var(--inset-bottom))]"
     >
-      <ul className="pointer-events-auto relative grid grid-cols-3 rounded-full bg-surface/95 p-1.5 shadow-dock backdrop-blur-lg">
+      <ul className="pointer-events-auto relative grid grid-cols-3 rounded-full bg-surface/95 p-1 shadow-dock backdrop-blur-lg">
         {/* One pill slides to the active tab. Hidden on pages outside the tabs, like profiles. */}
         <span
           aria-hidden
-          className={`motion-slide pointer-events-none absolute inset-y-1.5 left-1.5 w-[calc((100%-0.75rem)/3)] rounded-full bg-fill-strong transition-[translate,opacity] duration-300 ease-ios ${
+          className={`motion-slide pointer-events-none absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full bg-fill-strong transition-[translate,opacity] duration-300 ease-ios ${
             activeIndex < 0 ? "opacity-0" : ""
           }`}
           style={{ translate: `${Math.max(activeIndex, 0) * 100}% 0` }}
@@ -39,11 +39,11 @@ export function TabBar() {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex h-14 flex-col items-center justify-center gap-0.5 rounded-full text-[0.75rem] font-semibold tracking-[-0.005em] transition-[color,scale] duration-150 ease-ios active:scale-[0.96] ${
+                className={`relative flex h-12 flex-col items-center justify-center gap-px rounded-full text-[0.6875rem] font-semibold transition-[color,scale] duration-150 ease-ios active:scale-[0.96] ${
                   active ? "text-ink" : "text-muted hover:text-ink"
                 }`}
               >
-                <Icon className="size-[1.375rem]" />
+                <Icon className="size-5" />
                 {label}
               </Link>
             </li>

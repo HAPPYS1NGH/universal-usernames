@@ -5,6 +5,8 @@ import { createAccount, findAccountCredentials } from "@/lib/accounts/accounts";
 import { hashPassword, validatePassword, verifyPassword } from "@/lib/auth/password";
 import { endSession, startSession } from "@/lib/auth/session";
 import { parseUsernameInput } from "@/lib/auth/username";
+import { saveEmojiAvatar } from "@/lib/avatars/avatar-store";
+import { randomStarterAvatar } from "@/lib/avatars/starter-avatar";
 import { walletEncryptionKey } from "@/lib/config";
 import { getDb } from "@/lib/db/connection";
 import type { FormState } from "./form-state";
@@ -22,12 +24,14 @@ export async function signUp(_previous: FormState, formData: FormData): Promise<
   const passwordError = validatePassword(password);
   if (passwordError) return { status: "error", message: passwordError };
 
-  const result = createAccount(getDb(), {
+  const db = getDb();
+  const result = createAccount(db, {
     username: username.username,
     passwordHash: await hashPassword(password),
     walletEncryptionKey: walletEncryptionKey(),
   });
   if (!result.ok) return { status: "error", message: `@${username.username} is taken. Try another.` };
+  saveEmojiAvatar(db, result.userId, randomStarterAvatar());
 
   await startSession(result.userId);
   redirect("/trade");

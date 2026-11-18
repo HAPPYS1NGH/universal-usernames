@@ -19,7 +19,7 @@ export function generateMetadata(): Metadata {
 
 // Room below the content for the floating tab bar and the home indicator.
 const BOTTOM_PADDING = {
-  withTabBar: "pb-[calc(7rem_+_var(--inset-bottom))]",
+  withTabBar: "pb-[calc(6rem_+_var(--inset-bottom))]",
   plain: "pb-[calc(2.5rem_+_var(--inset-bottom))]",
 };
 

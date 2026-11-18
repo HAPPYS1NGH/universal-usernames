@@ -63,16 +63,12 @@ export default async function ProfilePage({ params }: PageProps<"/u/[username]">
         <h1 className="mt-3 text-[1.625rem] leading-tight font-[750] tracking-display [overflow-wrap:anywhere]">
           {profile.displayName ?? `@${profile.username}`}
         </h1>
-        {ensName ? (
-          <CopyText
-            value={ensName}
-            label={`Copy ${ensName}`}
-            className="mt-0.5 px-1 text-[1.0625rem] font-semibold text-accent-ink"
-          />
-        ) : (
-          profile.displayName && <p className="mt-0.5 text-[1.0625rem] font-medium text-muted">@{profile.username}</p>
+        {/* The handle under the name: the ENS name when there is one. */}
+        {(ensName || profile.displayName) && (
+          <p className="mt-0.5 text-[1.0625rem] font-medium text-muted [overflow-wrap:anywhere]">
+            {ensName ?? `@${profile.username}`}
+          </p>
         )}
-        <p className="mt-1 text-[0.875rem] font-medium text-muted">Trader on {brandName()}</p>
       </header>
 
       <section aria-labelledby="profile-value-label" className="rounded-card bg-surface shadow-card">

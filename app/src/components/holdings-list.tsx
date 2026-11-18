@@ -25,9 +25,9 @@ export function HoldingsList({ portfolio, price }: { portfolio: Portfolio; price
       valueCents: portfolio.valueCents - portfolio.cashCents,
       detail: (
         <>
-          <span aria-hidden className={`size-2 rounded-full ${live ? "animate-pulse bg-up-dot" : "bg-warn"}`} />
-          <span className="sr-only">{live ? "Live price" : "Price feed delayed"}, 1 ETH is</span>
+          <span className="sr-only">1 ETH is</span>
           <AnimatedUsd cents={price.cents} />
+          {!live && <span>· delayed</span>}
         </>
       ),
     },

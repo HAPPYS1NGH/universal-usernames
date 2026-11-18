@@ -122,15 +122,6 @@ html body {
   background: oklch(0.23 0.004 80 / 0.14);
 }
 
-@keyframes countdown {
-  from {
-    transform: scaleX(1);
-  }
-  to {
-    transform: scaleX(0);
-  }
-}
-
 /* Page content on navigation (app/template.tsx). */
 @keyframes page-in {
   from {
@@ -392,9 +383,6 @@ html body {
       translate: 0 0;
       opacity: 0;
     }
-  }
-  .animate-pulse {
-    animation: none;
   }
   .motion-slide {
     transition-property: none !important;

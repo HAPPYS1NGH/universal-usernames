@@ -8,7 +8,6 @@ import { formatUsd, parseUsdToCents } from "@/lib/money";
 import { BottomSheet } from "./bottom-sheet";
 import { FIELD, FIELD_AFFIX, FIELD_INPUT, PRIMARY_BUTTON } from "./control-styles";
 import { FormMessage } from "./form-message";
-import { SendIcon } from "./icons";
 import { SheetHeader } from "./sheet-parts";
 import { SubmitButton } from "./submit-button";
 
@@ -35,7 +34,6 @@ export function SendSheet({ cashCents, brand, recipient }: SendSheetProps) {
         }}
         className={`${PRIMARY_BUTTON} w-full`}
       >
-        <SendIcon className="size-5" />
         {recipient ? `Send cash to @${recipient}` : "Send cash"}
       </button>
       <BottomSheet open={open} onClose={() => setOpen(false)} label="Send cash">

@@ -9,9 +9,9 @@ export const PRIMARY_BUTTON = `${PILL} h-[3.25rem] bg-accent px-6 text-[1.0625re
 // Same size as the primary, so the two can share a row.
 export const QUIET_BUTTON = `${PILL} h-[3.25rem] bg-fill px-6 text-[1.0625rem] text-ink transition-[background-color,color,scale] duration-200 ease-out enabled:hover:bg-fill-strong active:scale-[0.96] disabled:cursor-not-allowed disabled:bg-disabled disabled:text-disabled-ink disabled:active:scale-100`;
 
-// White circle that floats on the cream ground, for top-bar actions.
-export const ICON_BUTTON =
-  "grid size-11 shrink-0 place-items-center rounded-full bg-surface text-ink shadow-raised transition-[scale,color] duration-150 ease-ios active:scale-[0.96]";
+// Just the icon, with a fill on hover: for header actions on the canvas.
+export const PLAIN_ICON_BUTTON =
+  "grid size-11 shrink-0 place-items-center rounded-full text-ink transition-[background-color,scale] duration-150 ease-ios hover:bg-fill active:scale-[0.96]";
 
 // The wrapper draws the focus ring, so the field reads as one control.
 export const FIELD =

@@ -57,12 +57,15 @@ export default async function ProfilePage({ params }: PageProps<"/u/[username]">
         <h1 className="mt-3 text-[1.625rem] leading-tight font-[750] tracking-[-0.03em] [overflow-wrap:anywhere]">
           {profile.displayName ?? `@${profile.username}`}
         </h1>
-        {ensName && (
-          <p className="mt-0.5 text-[1.0625rem] font-semibold text-accent-ink [overflow-wrap:anywhere]">{ensName}</p>
-        )}
         <p className="mt-1 text-[0.9375rem] font-medium text-muted">
           {profile.displayName && `@${profile.username} · `}Trader on {brandName()}
         </p>
+        {/* The one quiet mention of the ENS name outside the deposit card. */}
+        {ensName && (
+          <p className="mt-3 rounded-full bg-fill px-3 py-1 text-[0.8125rem] font-semibold text-muted [overflow-wrap:anywhere]">
+            {ensName}
+          </p>
+        )}
       </header>
 
       <section aria-labelledby="profile-value-label" className="rounded-card bg-surface shadow-card">

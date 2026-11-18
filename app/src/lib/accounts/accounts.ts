@@ -47,13 +47,6 @@ export function usernameExists(db: Db, username: string): boolean {
   return db.prepare("SELECT 1 FROM users WHERE username = ?").get(username) !== undefined;
 }
 
-export function getDisplayName(db: Db, username: string): string | null {
-  const row = db
-    .prepare<[string], { displayName: string | null }>("SELECT display_name AS displayName FROM users WHERE username = ?")
-    .get(username);
-  return row?.displayName ?? null;
-}
-
 // Returns false when the username doesn't exist. An empty name clears it.
 export function setDisplayName(db: Db, username: string, displayName: string): boolean {
   const name = displayName.trim() || null;

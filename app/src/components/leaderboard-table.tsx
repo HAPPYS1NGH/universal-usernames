@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { AvatarChoice } from "@/lib/avatars/avatar-store";
 import { formatPercent, formatUsd } from "@/lib/money";
 import type { LeaderboardEntry } from "@/lib/portfolio/portfolio-queries";
-import { ensNameFor } from "@/lib/profiles/ens-name";
 import { pnlToneClass } from "./pnl-tone";
 import { UserAvatar } from "./user-avatar";
 
@@ -25,7 +24,6 @@ export function LeaderboardTable({ entries, currentUsername, avatars }: Leaderbo
     <ol className="divide-y divide-line overflow-hidden rounded-card bg-surface shadow-card">
       {entries.map((entry) => {
         const isYou = entry.username === currentUsername;
-        const ensName = ensNameFor(entry.username);
         return (
           <li
             key={entry.userId}
@@ -36,18 +34,19 @@ export function LeaderboardTable({ entries, currentUsername, avatars }: Leaderbo
               {entry.rank}
             </span>
             <UserAvatar username={entry.username} avatar={avatars.get(entry.username) ?? null} />
-            {/* The username spans both lines, centered beside value over PnL, unless there is an ENS
-                name. PnL gets a track of its own, so the ENS line only has to clear the short PnL figure. */}
+            {/* The name spans both lines, centered beside value over PnL, unless there is a display
+                name with the @username under it. PnL gets a track of its own, so the second line only
+                has to clear the short PnL figure. */}
             <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_auto] items-baseline gap-x-3">
               <p
-                className={`flex min-w-0 flex-wrap items-center gap-x-2 self-center text-[1.0625rem] font-semibold tracking-[-0.02em] ${ensName ? "" : "row-span-2"}`}
+                className={`flex min-w-0 flex-wrap items-center gap-x-2 self-center text-[1.0625rem] font-semibold tracking-[-0.02em] ${entry.displayName ? "" : "row-span-2"}`}
               >
                 {/* The link's ::after covers the row, so the whole row opens the profile. */}
                 <Link
                   href={`/u/${entry.username}`}
                   className="[overflow-wrap:anywhere] after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ink"
                 >
-                  @{entry.username}
+                  {entry.displayName ?? `@${entry.username}`}
                 </Link>
                 {isYou && (
                   <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[0.75rem] font-bold tracking-normal text-white">
@@ -59,9 +58,9 @@ export function LeaderboardTable({ entries, currentUsername, avatars }: Leaderbo
                 <span className="sr-only">Portfolio value </span>
                 {formatUsd(entry.valueCents)}
               </p>
-              {ensName && (
+              {entry.displayName && (
                 <p className="col-span-2 min-w-0 text-[0.8125rem] font-medium text-muted [overflow-wrap:anywhere]">
-                  {ensName}
+                  @{entry.username}
                 </p>
               )}
               <p className={`col-start-3 text-right text-[0.875rem] font-semibold tabular-nums ${pnlToneClass(entry.pnlPercent)}`}>

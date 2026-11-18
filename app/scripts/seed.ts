@@ -32,13 +32,13 @@ const HOUR_MS = 3_600_000;
 // Prices are relative to the current spot price so PnL looks plausible on any day.
 const SEED_TRADERS: SeedTrader[] = [
   {
-    username: "hodl-queen",
+    username: "maya",
     displayName: "Maya Okafor",
     avatar: { emoji: "💎", color: "#bf5af2" },
     trades: [{ hoursAgo: 150, side: "buy", usd: 9_000, priceFactor: 0.78 }],
   },
   {
-    username: "degen-dan",
+    username: "dan",
     displayName: "Dan Reyes",
     avatar: { emoji: "🦍", color: "#ff6b22" },
     trades: [
@@ -49,7 +49,7 @@ const SEED_TRADERS: SeedTrader[] = [
     transfers: [{ hoursAgo: 10, to: "nora", usd: 250 }],
   },
   {
-    username: "gm-anna",
+    username: "anna",
     displayName: "Anna Lindqvist",
     avatar: { emoji: "🌻", color: "#ffd60a" },
     trades: [
@@ -68,11 +68,11 @@ const SEED_TRADERS: SeedTrader[] = [
     ],
   },
   {
-    username: "ser-kev",
+    username: "buythedip",
     displayName: "Kevin Tan",
     avatar: { emoji: "🧐", color: "#1d3a6e" },
     trades: [{ hoursAgo: 72, side: "buy", usd: 5_000, priceFactor: 1.08 }],
-    transfers: [{ hoursAgo: 24, to: "gm-anna", usd: 500 }],
+    transfers: [{ hoursAgo: 24, to: "anna", usd: 500 }],
   },
   {
     username: "nora",
@@ -84,7 +84,7 @@ const SEED_TRADERS: SeedTrader[] = [
     ],
   },
   {
-    username: "whale-watch",
+    username: "priya",
     displayName: "Priya Raman",
     avatar: { emoji: "🐋", color: "#007aff" },
     trades: [{ hoursAgo: 40, side: "buy", usd: "max", priceFactor: 1.03 }],

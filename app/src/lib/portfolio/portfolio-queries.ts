@@ -4,6 +4,7 @@ import { netContributionCents, valuePortfolio, type PortfolioValuation } from ".
 type PortfolioRow = {
   userId: number;
   username: string;
+  displayName: string | null;
   cashCents: number;
   ethGwei: number;
   receivedCents: number;
@@ -13,6 +14,7 @@ type PortfolioRow = {
 export type Portfolio = PortfolioValuation & {
   userId: number;
   username: string;
+  displayName: string | null;
   cashCents: number;
   ethGwei: number;
   netContributionCents: number;
@@ -24,6 +26,7 @@ const PORTFOLIO_SELECT = `
   SELECT
     u.id AS userId,
     u.username AS username,
+    u.display_name AS displayName,
     u.cash_cents AS cashCents,
     u.eth_gwei AS ethGwei,
     COALESCE((SELECT SUM(amount_cents) FROM transfers WHERE to_user_id = u.id), 0) AS receivedCents,
@@ -36,6 +39,7 @@ function toPortfolio(row: PortfolioRow, priceCents: number): Portfolio {
   return {
     userId: row.userId,
     username: row.username,
+    displayName: row.displayName,
     cashCents: row.cashCents,
     ethGwei: row.ethGwei,
     netContributionCents: contributed,

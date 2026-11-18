@@ -1,5 +1,4 @@
 import { getAddress, type Address } from "viem";
-import { getDisplayName } from "@/lib/accounts/accounts";
 import { getAvatarChoice, type AvatarChoice } from "@/lib/avatars/avatar-store";
 import type { Db } from "@/lib/db/connection";
 import { getLeaderboard } from "@/lib/portfolio/portfolio-queries";
@@ -28,7 +27,7 @@ export function getPublicProfile(db: Db, username: string, priceCents: number): 
 
   return {
     username: entry.username,
-    displayName: getDisplayName(db, entry.username),
+    displayName: entry.displayName,
     address: getAddress(address),
     rank: entry.rank,
     traderCount: leaderboard.length,

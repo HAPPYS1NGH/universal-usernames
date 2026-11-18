@@ -111,18 +111,18 @@ This step adds one public endpoint, `GET /api/ens/{label}`. Given a username, it
 The adapter is read-only and narrow on purpose. The gateway never touches the database. It only sees what this endpoint returns, and everything it returns ends up public through ENS anyway. Private keys, cash balances and trade history stay in the app. The app is still the system of record, and nothing about usernames goes onchain.
 
 ```sh
-curl -s http://localhost:3000/api/ens/hodl-queen
+curl -s http://localhost:3000/api/ens/maya
 ```
 
 ```json
 {
-  "name": "hodl-queen",
+  "name": "maya",
   "displayName": "Maya Okafor",
   "address": "0xC4E135d0B6F041DFB342cf94E0C4123f7304cb5e",
   "texts": {
     "description": "Rank #1 on Tradepit · +25.6% PnL",
-    "url": "http://localhost:3000/u/hodl-queen",
-    "avatar": "http://localhost:3000/api/avatar/hodl-queen?v=1793773208716"
+    "url": "http://localhost:3000/u/maya",
+    "avatar": "http://localhost:3000/api/avatar/maya?v=1793773208716"
   }
 }
 ```

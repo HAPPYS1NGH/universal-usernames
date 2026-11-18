@@ -97,7 +97,7 @@ export function DepositCard({ address, ensName, qr }: DepositCardProps) {
         </p>
         {ensName && (
           <>
-            <div className="mt-4 w-full rounded-2xl bg-accent-soft/60 px-4 py-3.5">
+            <div className="mt-4 w-full rounded-2xl bg-accent-tint px-4 py-3.5">
               <p className="text-[0.8125rem] font-semibold text-accent-ink">Your ENS name</p>
               <p className="mt-0.5 text-[1.75rem] leading-tight font-[750] tracking-[-0.03em] [overflow-wrap:anywhere]">
                 {ensName}
@@ -112,7 +112,7 @@ export function DepositCard({ address, ensName, qr }: DepositCardProps) {
           </>
         )}
         <div className={ensName ? "mt-4" : "mt-5"}>{qr}</div>
-        <code className="mt-5 block max-w-[24ch] font-mono text-[1rem] leading-snug font-semibold break-all">
+        <code className="mt-5 block max-w-[21ch] font-mono text-[1rem] leading-snug font-semibold break-all">
           {address}
         </code>
         <div className="mt-4 grid w-full grid-cols-2 gap-2">
@@ -132,7 +132,7 @@ export function DepositCard({ address, ensName, qr }: DepositCardProps) {
       <div
         key={recentDeposit?.at}
         className="border-t border-line px-5 pt-4 pb-5"
-        style={recentDeposit ? { animation: "flash-up 3s ease-out" } : undefined}
+        style={recentDeposit ? { animation: "flash-up 1.6s ease-out" } : undefined}
       >
         <p className="text-[0.9375rem] font-medium text-muted">Onchain balance</p>
         <p className="mt-1 text-[2.25rem] leading-tight font-bold tracking-[-0.03em] tabular-nums">
@@ -140,7 +140,7 @@ export function DepositCard({ address, ensName, qr }: DepositCardProps) {
           <span className="ml-2 text-[1.25rem] font-semibold text-muted">ETH</span>
         </p>
         {recentDeposit && (
-          <p className="mt-3 inline-flex rounded-full bg-up-soft px-4 py-2 text-[0.9375rem] font-semibold text-up">
+          <p className="mt-3 inline-flex animate-[pop-in_320ms_var(--ease-ios)] rounded-full bg-up-soft px-4 py-2 text-[0.9375rem] font-semibold text-up">
             +{formatWeiAsEth(recentDeposit.wei)} ETH received
           </p>
         )}
@@ -153,11 +153,11 @@ export function DepositCard({ address, ensName, qr }: DepositCardProps) {
               : `Updated ${secondsAgo === 0 ? "just now" : `${secondsAgo}s ago`}`}
         </p>
       </div>
-      <div className="h-1 bg-fill">
+      <div className="h-0.5">
         {!checking && (
           <div
             key={balance.checkedAt}
-            className="h-full origin-left bg-lavender"
+            className="h-full origin-left bg-accent/35"
             style={{ animation: `countdown ${POLL_INTERVAL_MS}ms linear forwards` }}
           />
         )}

@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { ethGweiForCents, ethValueCents, formatWeiAsEth, parseUsdToCents } from "@/lib/money";
+import {
+  ethGweiForCents,
+  ethValueCents,
+  formatPercent,
+  formatSignedUsd,
+  formatWeiAsEth,
+  parseUsdToCents,
+} from "@/lib/money";
 
 describe("parseUsdToCents", () => {
   it.each([
@@ -34,5 +41,17 @@ describe("ETH conversions", () => {
     expect(formatWeiAsEth(10n ** 18n)).toBe("1");
     expect(formatWeiAsEth(1_234_567_890_000_000_000n)).toBe("1.234567");
     expect(formatWeiAsEth(500_000_000_000_000n)).toBe("0.0005");
+  });
+});
+
+describe("signed formatting", () => {
+  it("uses a plus, a true minus (U+2212) or no sign", () => {
+    expect(formatSignedUsd(12_345)).toBe("+$123.45");
+    expect(formatSignedUsd(-12_345)).toBe("\u2212$123.45");
+    expect(formatSignedUsd(0)).toBe("$0.00");
+    expect(formatPercent(3.24)).toBe("+3.2%");
+    expect(formatPercent(-12.94)).toBe("\u221212.9%");
+    expect(formatPercent(-0.04)).toBe("0.0%");
+    expect(formatPercent(null)).toBe("n/a");
   });
 });

@@ -39,7 +39,10 @@ export function SiteHeader({ user, avatar }: SiteHeaderProps) {
               className="min-w-0 rounded-full px-2 py-1 leading-tight transition-colors duration-150 ease-out hover:bg-fill"
             >
               <span className="block truncate text-[1.0625rem] font-[650] tracking-[-0.02em]">@{user.username}</span>
-              <span className="block text-[0.8125rem] font-medium text-muted">{brand}</span>
+              <span className="flex items-center gap-1 text-[0.8125rem] font-medium text-muted">
+                <BrandMark className="size-3.5" />
+                {brand}
+              </span>
             </Link>
           </div>
         ) : (
@@ -47,7 +50,7 @@ export function SiteHeader({ user, avatar }: SiteHeaderProps) {
             href="/"
             className="-ml-1 flex items-center gap-2.5 rounded-full p-1 pr-3 text-[1.0625rem] font-[650] tracking-[-0.02em] transition-colors duration-150 ease-out hover:bg-fill"
           >
-            <BrandMark brand={brand} />
+            <BrandMark />
             {brand}
           </Link>
         )}

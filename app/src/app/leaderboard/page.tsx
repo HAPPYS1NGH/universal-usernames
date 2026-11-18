@@ -24,7 +24,7 @@ export default async function LeaderboardPage() {
     <div className="flex flex-col gap-5">
       <AutoRefresh intervalMs={REFRESH_MS} />
       <header className="pt-2">
-        <h1 className="text-[2rem] leading-tight font-[750] tracking-[-0.035em]">Leaderboard</h1>
+        <h1 className="text-[2rem] leading-tight font-[750] tracking-display">Leaderboard</h1>
         <p className="mt-1 text-[0.9375rem] font-medium text-muted text-pretty">
           Top {brandName()} traders, ranked by PnL excluding transfers.
         </p>

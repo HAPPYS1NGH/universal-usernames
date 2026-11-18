@@ -27,7 +27,7 @@ export default async function WalletPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="pt-2 text-[2rem] leading-tight font-[750] tracking-[-0.035em]">Wallet</h1>
+      <h1 className="pt-2 text-[2rem] leading-tight font-[750] tracking-display">Wallet</h1>
       <DepositCard address={address} ensName={ensNameFor(user.username)} qr={<AddressQr address={address} />} />
       <SendForm cashCents={portfolio.cashCents} brand={brandName()} />
       <ActivityList entries={activity} avatars={getAvatarChoices(db, counterparties)} />

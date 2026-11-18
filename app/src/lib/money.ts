@@ -42,15 +42,16 @@ export function formatUsd(cents: number, { wholeDollars = false } = {}): string 
 }
 
 export function formatSignedUsd(cents: number): string {
-  const sign = cents > 0 ? "+" : cents < 0 ? "-" : "";
+  // U+2212, the typographic minus: same width as "+", unlike a hyphen.
+  const sign = cents > 0 ? "+" : cents < 0 ? "−" : "";
   return `${sign}${formatUsd(Math.abs(cents))}`;
 }
 
 export function formatPercent(percent: number | null): string {
   if (percent === null) return "n/a";
   const rounded = Math.round(percent * 10) / 10;
-  const sign = rounded > 0 ? "+" : "";
-  return `${sign}${rounded.toFixed(1)}%`;
+  const sign = rounded > 0 ? "+" : rounded < 0 ? "−" : "";
+  return `${sign}${Math.abs(rounded).toFixed(1)}%`;
 }
 
 export function formatEth(gwei: number, maxDecimals = 4): string {

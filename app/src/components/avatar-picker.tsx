@@ -124,7 +124,6 @@ export function AvatarPicker({ username, current, generated, children }: AvatarP
   const matches = search
     ? AVATAR_EMOJIS.filter((item) => item.name.includes(search) || item.char === search)
     : AVATAR_EMOJIS;
-  const tall = step === "emoji" || step === "browse";
 
   return (
     <>
@@ -143,9 +142,8 @@ export function AvatarPicker({ username, current, generated, children }: AvatarP
           ref={stepRef}
           key={step}
           data-move={move}
-          className={`flex min-h-0 flex-col data-[move=back]:animate-[step-back_220ms_var(--ease-ios)] data-[move=forward]:animate-[step-forward_280ms_var(--ease-ios)] ${
-            tall ? "h-[min(38rem,calc(100dvh-3rem))]" : ""
-          }`}
+          // Every step has the same height, so the sheet never jumps while a step slides in.
+          className="flex h-[min(38rem,calc(100dvh-3rem))] min-h-0 flex-col data-[move=back]:animate-[step-back_220ms_var(--ease-ios)] data-[move=forward]:animate-[step-forward_280ms_var(--ease-ios)]"
         >
           {step === "source" && (
             <>
@@ -154,7 +152,7 @@ export function AvatarPicker({ username, current, generated, children }: AvatarP
                 <AvatarFace face={current} size="lg" />
                 <p className="text-[1.0625rem] font-[650] tracking-[-0.02em]">@{username}</p>
               </div>
-              <div className="flex flex-col gap-2.5 px-4 pb-5">
+              <div className="mt-auto flex flex-col gap-2.5 px-4 pb-5">
                 {/* Phones open the camera; on a desktop it would only repeat "Choose photo". */}
                 <SheetChoice
                   className="hidden pointer-coarse:flex"
@@ -296,7 +294,7 @@ export function AvatarPicker({ username, current, generated, children }: AvatarP
               <div className="flex justify-center pt-3 pb-6">
                 <AvatarFace face={{ kind: "photo", src: photo.src }} size="xl" />
               </div>
-              <div className="flex flex-col gap-3 px-4 pb-5">
+              <div className="mt-auto flex flex-col gap-3 px-4 pb-5">
                 <FormMessage state={message} />
                 <button type="button" onClick={savePhoto} disabled={pending} className={`${PRIMARY_BUTTON} w-full`}>
                   {pending ? "Saving…" : "Save avatar"}

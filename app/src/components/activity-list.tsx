@@ -42,7 +42,7 @@ type ActivityListProps = {
 export function ActivityList({ entries, avatars }: ActivityListProps) {
   return (
     <section aria-labelledby="activity-heading">
-      <h2 id="activity-heading" className="mb-2 px-1 text-[0.9375rem] font-medium text-muted">
+      <h2 id="activity-heading" className="mb-3 px-1 text-[1.25rem] font-[650] tracking-title">
         Activity
       </h2>
       {entries.length === 0 ? (
@@ -50,11 +50,11 @@ export function ActivityList({ entries, avatars }: ActivityListProps) {
           No activity yet. Trades and transfers show up here.
         </p>
       ) : (
-        <ul className="divide-y divide-line overflow-hidden rounded-card bg-surface shadow-card">
+        <ul className="overflow-hidden rounded-card bg-surface shadow-card">
           {entries.map((entry) => {
             const { title, detail, amount, positive } = describe(entry);
             return (
-              <li key={entry.id} className="flex min-h-16 items-center gap-3 px-4 py-2.5">
+              <li key={entry.id} className="relative flex min-h-16 items-center gap-3 px-4 py-2.5 before:absolute before:top-0 before:right-0 before:h-px before:bg-line first:before:hidden before:left-[4.25rem]">
                 {entry.kind === "trade" ? (
                   <span className="grid size-10 shrink-0 place-items-center rounded-full bg-fill">
                     <EthIcon className="size-6" />

@@ -12,7 +12,7 @@ export default function NotFound() {
     <div className="flex flex-col gap-8 pt-6">
       <section>
         <p className="text-[0.9375rem] font-semibold text-muted tabular-nums">404</p>
-        <h1 className="mt-1 text-[2rem] leading-tight font-[750] tracking-[-0.035em] text-balance">Page not found</h1>
+        <h1 className="mt-1 text-[2rem] leading-tight font-[750] tracking-display text-balance">Page not found</h1>
         <p className="mt-2 text-[1.0625rem] leading-normal font-medium text-muted text-pretty">
           There&apos;s nothing at this address. Check the link, or head back to {brandName()}.
         </p>

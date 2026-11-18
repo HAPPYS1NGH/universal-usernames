@@ -15,7 +15,7 @@ export default async function LandingPage() {
     <div className="flex flex-col gap-7 pt-4">
       <section>
         <EthPriceChip price={price} />
-        <h1 className="mt-5 text-[2.125rem] leading-[1.08] font-[750] tracking-[-0.04em] text-balance">
+        <h1 className="mt-5 text-[2.125rem] leading-[1.08] font-[750] tracking-display text-balance">
           Trade ETH with {formatUsd(STARTING_CASH_CENTS, { wholeDollars: true })} of demo cash.
         </h1>
         <p className="mt-3 max-w-[34ch] text-[1.0625rem] leading-normal font-medium text-muted text-pretty">

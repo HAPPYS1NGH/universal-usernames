@@ -21,12 +21,12 @@ export function HoldingsList({ portfolio }: { portfolio: Portfolio }) {
 
   return (
     <section aria-labelledby="holdings-heading">
-      <h2 id="holdings-heading" className="mb-2 px-1 text-[0.9375rem] font-medium text-muted">
+      <h2 id="holdings-heading" className="mb-3 px-1 text-[1.25rem] font-[650] tracking-title">
         Holdings
       </h2>
-      <ul className="divide-y divide-line overflow-hidden rounded-card bg-surface shadow-card">
+      <ul className="overflow-hidden rounded-card bg-surface shadow-card">
         {holdings.map((holding) => (
-          <li key={holding.name} className="flex min-h-16 items-center gap-3 px-4 py-2.5">
+          <li key={holding.name} className="relative flex min-h-16 items-center gap-3 px-4 py-2.5 before:absolute before:top-0 before:right-0 before:h-px before:bg-line first:before:hidden before:left-[4.25rem]">
             <span className="grid size-10 shrink-0 place-items-center rounded-full bg-fill">{holding.icon}</span>
             <div className="min-w-0 flex-1">
               <p className="text-[1.0625rem] font-semibold tracking-[-0.02em]">{holding.name}</p>

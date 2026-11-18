@@ -19,14 +19,19 @@
   --color-muted: oklch(0.52 0.006 80);
   --color-faint: oklch(0.58 0.006 80); /* placeholders and affixes: 3.7:1 on fills, never body text */
   --color-accent: oklch(0.56 0.18 283); /* Aave's purple, deep enough for white labels */
+  --color-accent-hover: oklch(0.51 0.175 283);
   --color-accent-soft: oklch(0.925 0.032 291);
+  --color-accent-tint: oklch(0.955 0.02 291); /* solid tint for the ENS name and your own row */
   --color-accent-ink: oklch(0.42 0.16 283);
   --color-lavender: oklch(0.72 0.149 282); /* Aave #9897ff, decoration only */
   --color-up: oklch(0.51 0.14 152);
   --color-up-dot: oklch(0.78 0.19 150);
   --color-up-soft: oklch(0.955 0.04 158);
   --color-down: oklch(0.53 0.19 27);
+  --color-down-dot: oklch(0.65 0.2 27);
   --color-down-soft: oklch(0.95 0.03 25);
+  --color-disabled: oklch(0.935 0.006 85);
+  --color-disabled-ink: oklch(0.6 0.006 80);
   --color-warn: oklch(0.75 0.15 75);
 
   /* Hairline ring plus a tight shadow, so white cards lift off the cream
@@ -36,6 +41,8 @@
     0 0 0 1px oklch(0 0 0 / 0.05), 0 1px 3px oklch(0 0 0 / 0.06), 0 6px 16px -6px oklch(0 0 0 / 0.08);
   --shadow-dock:
     0 0 0 1px oklch(0 0 0 / 0.05), 0 2px 6px oklch(0 0 0 / 0.05), 0 12px 32px -8px oklch(0 0 0 / 0.14);
+  --shadow-segment:
+    0 0 0 0.5px oklch(0 0 0 / 0.06), 0 1px 2px oklch(0 0 0 / 0.06), 0 3px 8px -2px oklch(0 0 0 / 0.08);
   --shadow-sheet: 0 -8px 30px oklch(0 0 0 / 0.08);
 
   --radius-card: 1.375rem;
@@ -43,6 +50,12 @@
 
   /* iOS sheet curve from the Aave app: fast start, long settle. */
   --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Strong ease-out for things entering the screen. */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* SF Pro Display tightens itself at large sizes; more than this crushes pairs. */
+  --tracking-display: -0.025em;
+  --tracking-title: -0.02em;
 
   /* Width of the phone-sized app column. In rem, so it grows with the root
      size on large screens (see html below). */
@@ -126,6 +139,23 @@ html body {
   }
 }
 
+/* Page content on navigation (app/template.tsx). */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 0.375rem;
+  }
+}
+
+/* Small confirmations, like "+0.01 ETH received". */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
+    translate: 0 0.25rem;
+  }
+}
+
 @keyframes flash-up {
   from {
     background-color: var(--color-up-soft);
@@ -188,11 +218,46 @@ html:has(.bottom-sheet[open]) {
   }
 }
 
+/* Reduced motion: keep fades, drop movement. Color changes stay, they're short. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0s !important;
-    transition-duration: 0s !important;
+  @keyframes page-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes step-forward {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes step-back {
+    from {
+      opacity: 0;
+    }
+  }
+  .bottom-sheet,
+  .bottom-sheet[open] {
+    translate: 0 0;
+    transition-property: opacity, overlay, display;
+  }
+  .bottom-sheet:not([open]) {
+    opacity: 0;
+  }
+  @starting-style {
+    .bottom-sheet[open] {
+      translate: 0 0;
+      opacity: 0;
+    }
+  }
+  .animate-pulse {
+    animation: none;
+  }
+  .motion-slide {
+    transition-property: none !important;
   }
 }

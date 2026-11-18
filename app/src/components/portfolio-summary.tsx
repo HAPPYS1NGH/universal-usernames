@@ -4,7 +4,7 @@ import { AnimatedUsd } from "./animated-number";
 
 const TONES = {
   up: { text: "text-up", dot: "bg-up-dot" },
-  down: { text: "text-down", dot: "bg-down" },
+  down: { text: "text-down", dot: "bg-down-dot" },
   flat: { text: "text-muted", dot: "bg-faint" },
 };
 

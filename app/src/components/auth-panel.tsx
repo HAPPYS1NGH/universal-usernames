@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import { signIn, signUp } from "@/app/auth-actions";
 import { IDLE_FORM_STATE } from "@/app/form-state";
-import { FIELD, FIELD_AFFIX, FIELD_INPUT, SEGMENT_TRACK, segmentClasses } from "./control-styles";
+import { FIELD, FIELD_AFFIX, FIELD_INPUT, SEGMENT_TRACK, segmentClasses, segmentThumbClasses } from "./control-styles";
 import { FormMessage } from "./form-message";
 import { SubmitButton } from "./submit-button";
 
@@ -15,6 +15,7 @@ export function AuthPanel() {
   return (
     <div className="rounded-card bg-surface p-4 shadow-card">
       <div role="tablist" aria-label="Account" className={`mb-5 ${SEGMENT_TRACK}`}>
+        <span aria-hidden className={segmentThumbClasses(mode === "sign-in")} />
         {(["sign-up", "sign-in"] as const).map((tab) => (
           <button
             key={tab}

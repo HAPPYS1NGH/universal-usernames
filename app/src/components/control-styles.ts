@@ -4,7 +4,7 @@
 
 const PILL = "inline-flex items-center justify-center gap-2 rounded-full font-[650] tracking-[-0.02em]";
 
-export const PRIMARY_BUTTON = `${PILL} h-[3.25rem] bg-accent px-6 text-[1.0625rem] text-white transition-[background-color,color,scale] duration-150 ease-ios hover:bg-accent/90 active:scale-[0.96] disabled:cursor-not-allowed disabled:bg-accent-soft disabled:text-accent-ink/55 disabled:active:scale-100`;
+export const PRIMARY_BUTTON = `${PILL} h-[3.25rem] bg-accent px-6 text-[1.0625rem] text-white transition-[background-color,color,scale] duration-200 ease-out hover:bg-accent-hover active:scale-[0.96] disabled:cursor-not-allowed disabled:bg-disabled disabled:text-disabled-ink disabled:active:scale-100`;
 
 export const QUIET_BUTTON = `${PILL} h-12 bg-fill px-5 text-ink transition-[background-color,scale] duration-150 ease-ios hover:bg-fill-strong active:scale-[0.96]`;
 
@@ -22,10 +22,18 @@ export const FIELD_INPUT =
 
 export const FIELD_AFFIX = "text-[1.0625rem] font-semibold text-faint";
 
-export const SEGMENT_TRACK = "grid grid-cols-2 rounded-full bg-fill p-1";
+export const SEGMENT_TRACK = "relative grid grid-cols-2 rounded-full bg-fill p-1";
+
+// One white thumb slides under the two options instead of each option
+// drawing its own background, so switching reads as a single movement.
+export function segmentThumbClasses(secondSelected: boolean): string {
+  return `motion-slide pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-surface shadow-segment transition-transform duration-300 ease-ios ${
+    secondSelected ? "translate-x-full" : "translate-x-0"
+  }`;
+}
 
 export function segmentClasses(selected: boolean): string {
-  return `h-11 rounded-full text-[0.9375rem] font-semibold transition-[background-color,color,box-shadow] duration-150 ease-out focus-visible:-outline-offset-2 ${
-    selected ? "bg-surface text-ink shadow-raised" : "text-muted hover:text-ink"
+  return `relative h-11 rounded-full text-[0.9375rem] font-semibold transition-colors duration-150 ease-out focus-visible:-outline-offset-2 ${
+    selected ? "text-ink" : "text-muted hover:text-ink"
   }`;
 }

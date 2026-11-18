@@ -62,7 +62,7 @@ export default async function ProfilePage({ params }: PageProps<"/u/[username]">
         </p>
         {/* The one quiet mention of the ENS name outside the deposit card. */}
         {ensName && (
-          <p className="mt-3 rounded-full bg-fill px-3 py-1 text-[0.8125rem] font-semibold text-muted [overflow-wrap:anywhere]">
+          <p className="mt-3 inline-flex min-h-8 items-center rounded-full bg-accent-tint px-3.5 text-[0.875rem] font-[650] tracking-[-0.01em] text-accent-ink [overflow-wrap:anywhere]">
             {ensName}
           </p>
         )}
@@ -99,7 +99,8 @@ export default async function ProfilePage({ params }: PageProps<"/u/[username]">
         <h2 id="address-heading" className="text-[1.0625rem] font-[650] tracking-[-0.02em]">
           Wallet address
         </h2>
-        <code className="mt-2 block font-mono text-[1rem] leading-snug font-semibold break-all">{profile.address}</code>
+        {/* 21ch in mono is 21 characters, so the 42-character address splits evenly in two. */}
+        <code className="mt-2 block max-w-[21ch] font-mono text-[1rem] leading-snug font-semibold break-all">{profile.address}</code>
         <div className="mt-4 grid grid-cols-2 gap-2">
           <CopyButton value={profile.address} label="Copy" />
           <a

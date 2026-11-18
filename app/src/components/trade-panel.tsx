@@ -5,7 +5,7 @@ import { IDLE_FORM_STATE, type FormState } from "@/app/form-state";
 import { placeTrade } from "@/app/trade/actions";
 import { ethGweiForCents, ethValueCents, formatEth, formatUsd, parseUsdToCents } from "@/lib/money";
 import type { TradeSide } from "@/lib/trading/execute-trade";
-import { SEGMENT_TRACK, segmentClasses } from "./control-styles";
+import { SEGMENT_TRACK, segmentClasses, segmentThumbClasses } from "./control-styles";
 import { FormMessage } from "./form-message";
 import { SubmitButton } from "./submit-button";
 
@@ -48,6 +48,7 @@ export function TradePanel({ cashCents, ethGwei, priceCents }: TradePanelProps) 
   return (
     <div className="flex flex-col gap-5">
       <div className={SEGMENT_TRACK}>
+        <span aria-hidden className={segmentThumbClasses(side === "sell")} />
         {(["buy", "sell"] as const).map((option) => (
           <button
             key={option}

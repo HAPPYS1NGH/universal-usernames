@@ -14,13 +14,22 @@ const TABS = [
 // indicator, inside the app column.
 export function TabBar() {
   const pathname = usePathname();
+  const activeIndex = TABS.findIndex((tab) => tab.href === pathname);
 
   return (
     <nav
       aria-label="Main"
       className="pointer-events-none fixed inset-x-0 bottom-0 z-20 mx-auto w-full max-w-app px-5 pb-[calc(0.75rem_+_env(safe-area-inset-bottom))]"
     >
-      <ul className="pointer-events-auto grid grid-cols-3 rounded-full bg-surface/95 p-1.5 shadow-dock backdrop-blur-lg">
+      <ul className="pointer-events-auto relative grid grid-cols-3 rounded-full bg-surface/95 p-1.5 shadow-dock backdrop-blur-lg">
+        {/* One pill slides to the active tab. Hidden on pages outside the tabs, like profiles. */}
+        <span
+          aria-hidden
+          className={`motion-slide pointer-events-none absolute inset-y-1.5 left-1.5 w-[calc((100%-0.75rem)/3)] rounded-full bg-fill-strong transition-[translate,opacity] duration-300 ease-ios ${
+            activeIndex < 0 ? "opacity-0" : ""
+          }`}
+          style={{ translate: `${Math.max(activeIndex, 0) * 100}% 0` }}
+        />
         {TABS.map(({ href, label, Icon }) => {
           const active = pathname === href;
           return (
@@ -28,8 +37,8 @@ export function TabBar() {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex h-14 flex-col items-center justify-center gap-0.5 rounded-full text-[0.75rem] font-semibold tracking-[-0.005em] transition-[background-color,color,scale] duration-150 ease-ios active:scale-[0.96] ${
-                  active ? "bg-fill text-ink" : "text-muted hover:text-ink"
+                className={`relative flex h-14 flex-col items-center justify-center gap-0.5 rounded-full text-[0.75rem] font-semibold tracking-[-0.005em] transition-[color,scale] duration-150 ease-ios active:scale-[0.96] ${
+                  active ? "text-ink" : "text-muted hover:text-ink"
                 }`}
               >
                 <Icon className="size-[1.375rem]" />

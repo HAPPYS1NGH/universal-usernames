@@ -10,6 +10,8 @@ const TABS = [
   { href: "/leaderboard", label: "Leaderboard", Icon: TrophyIcon },
 ];
 
+export const TAB_PATHS = TABS.map((tab) => tab.href);
+
 // Floating tab bar for signed-in users: a white pill docked above the home
 // indicator. `fixed` pins it to the phone screen, which contains it (globals.css).
 export function TabBar() {
@@ -62,6 +64,19 @@ export function GuestNavLink() {
       className="flex h-11 items-center rounded-full bg-surface px-4 text-[0.9375rem] font-[650] tracking-[-0.02em] shadow-raised transition-[scale] duration-150 ease-ios active:scale-[0.96]"
     >
       {onLeaderboard ? "Sign in" : "Leaderboard"}
+    </Link>
+  );
+}
+
+// Top-left brand for signed-out visitors.
+export function HomeLink({ brand, mark }: { brand: string; mark: React.ReactNode }) {
+  return (
+    <Link
+      href="/"
+      className="-ml-1 flex items-center gap-2.5 rounded-full p-1 pr-3 text-[1.0625rem] font-[650] tracking-[-0.02em] transition-colors duration-150 ease-out hover:bg-fill"
+    >
+      {mark}
+      {brand}
     </Link>
   );
 }

@@ -6,7 +6,8 @@ const PILL = "inline-flex items-center justify-center gap-2 rounded-full font-[6
 
 export const PRIMARY_BUTTON = `${PILL} h-[3.25rem] bg-accent px-6 text-[1.0625rem] text-white transition-[background-color,color,scale] duration-200 ease-out hover:bg-accent-hover active:scale-[0.96] disabled:cursor-not-allowed disabled:bg-disabled disabled:text-disabled-ink disabled:active:scale-100`;
 
-export const QUIET_BUTTON = `${PILL} h-12 bg-fill px-5 text-ink transition-[background-color,scale] duration-150 ease-ios hover:bg-fill-strong active:scale-[0.96]`;
+// Same size as the primary, so the two can share a row.
+export const QUIET_BUTTON = `${PILL} h-[3.25rem] bg-fill px-6 text-[1.0625rem] text-ink transition-[background-color,color,scale] duration-200 ease-out enabled:hover:bg-fill-strong active:scale-[0.96] disabled:cursor-not-allowed disabled:bg-disabled disabled:text-disabled-ink disabled:active:scale-100`;
 
 // White circle that floats on the cream ground, for top-bar actions.
 export const ICON_BUTTON =

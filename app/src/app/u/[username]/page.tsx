@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AvatarFace } from "@/components/avatar-face";
 import { AvatarPicker } from "@/components/avatar-picker";
-import { QUIET_BUTTON } from "@/components/control-styles";
-import { CopyButton } from "@/components/copy-button";
-import { ArrowUpRightIcon, PencilIcon } from "@/components/icons";
+import { signOut } from "@/app/auth-actions";
+import { ActionDock } from "@/components/action-dock";
+import { CopyText } from "@/components/copy-text";
+import { ArrowUpRightIcon, PencilIcon, SignOutIcon } from "@/components/icons";
 import { pnlToneClass } from "@/components/pnl-tone";
+import { SendSheet } from "@/components/send-form";
 import { avatarFace, generatedAvatarFace } from "@/components/user-avatar";
 import { getSessionUser } from "@/lib/auth/session";
 import { validateUsername } from "@/lib/auth/username";
@@ -13,6 +15,7 @@ import { brandName } from "@/lib/config";
 import { getDb } from "@/lib/db/connection";
 import { getEthPrice } from "@/lib/market/eth-price";
 import { formatPercent, formatUsd } from "@/lib/money";
+import { getPortfolio } from "@/lib/portfolio/portfolio-queries";
 import { ensNameFor } from "@/lib/profiles/ens-name";
 import { getPublicProfile } from "@/lib/profiles/public-profile";
 
@@ -21,9 +24,10 @@ export async function generateMetadata({ params }: PageProps<"/u/[username]">): 
   return { title: `@${username}` };
 }
 
-// Public profile, laid out like the Aave app's: the avatar and names centered
-// on top, then the numbers in a white card. On your own profile the avatar
-// opens the avatar picker.
+// Public profile, laid out like the Aave app's: the avatar and name centered,
+// the ENS name right under it, then the numbers in a white card. On your own
+// profile the avatar opens the avatar picker and sign-out lives here; on
+// someone else's, Send cash is the one action.
 export default async function ProfilePage({ params }: PageProps<"/u/[username]">) {
   const { username } = await params;
   if (!validateUsername(username).ok) notFound();
@@ -32,11 +36,13 @@ export default async function ProfilePage({ params }: PageProps<"/u/[username]">
   const profile = getPublicProfile(getDb(), username, price.cents);
   if (!profile) notFound();
   const ensName = ensNameFor(profile.username);
-  const isYou = (await getSessionUser())?.username === profile.username;
+  const viewer = await getSessionUser();
+  const isYou = viewer?.username === profile.username;
+  const viewerCash = viewer && !isYou ? getPortfolio(getDb(), viewer.id, price.cents)?.cashCents : undefined;
   const face = avatarFace(profile.username, profile.avatar);
 
   return (
-    <div className="flex flex-col gap-6 pt-3">
+    <div className="flex flex-col gap-4 pt-1">
       <header className="flex flex-col items-center text-center">
         {isYou ? (
           <AvatarPicker
@@ -54,18 +60,19 @@ export default async function ProfilePage({ params }: PageProps<"/u/[username]">
         ) : (
           <AvatarFace face={face} size="lg" />
         )}
-        <h1 className="mt-3 text-[1.625rem] leading-tight font-[750] tracking-[-0.03em] [overflow-wrap:anywhere]">
+        <h1 className="mt-3 text-[1.625rem] leading-tight font-[750] tracking-display [overflow-wrap:anywhere]">
           {profile.displayName ?? `@${profile.username}`}
         </h1>
-        <p className="mt-1 text-[0.9375rem] font-medium text-muted">
-          {profile.displayName && `@${profile.username} · `}Trader on {brandName()}
-        </p>
-        {/* The one quiet mention of the ENS name outside the deposit card. */}
-        {ensName && (
-          <p className="mt-3 inline-flex min-h-8 items-center rounded-full bg-accent-tint px-3.5 text-[0.875rem] font-[650] tracking-[-0.01em] text-accent-ink [overflow-wrap:anywhere]">
-            {ensName}
-          </p>
+        {ensName ? (
+          <CopyText
+            value={ensName}
+            label={`Copy ${ensName}`}
+            className="mt-0.5 px-1 text-[1.0625rem] font-semibold text-accent-ink"
+          />
+        ) : (
+          profile.displayName && <p className="mt-0.5 text-[1.0625rem] font-medium text-muted">@{profile.username}</p>
         )}
+        <p className="mt-1 text-[0.875rem] font-medium text-muted">Trader on {brandName()}</p>
       </header>
 
       <section aria-labelledby="profile-value-label" className="rounded-card bg-surface shadow-card">
@@ -95,25 +102,45 @@ export default async function ProfilePage({ params }: PageProps<"/u/[username]">
         </dl>
       </section>
 
-      <section aria-labelledby="address-heading" className="rounded-card bg-surface p-5 shadow-card">
-        <h2 id="address-heading" className="text-[1.0625rem] font-[650] tracking-[-0.02em]">
-          Wallet address
-        </h2>
-        {/* 21ch in mono is 21 characters, so the 42-character address splits evenly in two. */}
-        <code className="mt-2 block max-w-[21ch] font-mono text-[1rem] leading-snug font-semibold break-all">{profile.address}</code>
-        <div className="mt-4 grid grid-cols-2 gap-2">
-          <CopyButton value={profile.address} label="Copy" />
-          <a
-            href={`https://etherscan.io/address/${profile.address}`}
-            target="_blank"
-            rel="noreferrer"
-            className={`${QUIET_BUTTON} pr-4 pl-5`}
-          >
-            Etherscan
-            <ArrowUpRightIcon className="size-4" />
-          </a>
+      <section
+        aria-label="Wallet address"
+        className="flex min-h-16 items-center gap-3 rounded-card bg-surface py-2.5 pr-2.5 pl-5 shadow-card"
+      >
+        <div className="min-w-0 flex-1">
+          <p className="text-[0.8125rem] font-medium text-muted">Wallet address</p>
+          <CopyText value={profile.address} label="Copy wallet address" className="-ml-1 px-1 font-mono text-[1rem] font-semibold">
+            {`${profile.address.slice(0, 6)}…${profile.address.slice(-4)}`}
+          </CopyText>
         </div>
+        <a
+          href={`https://etherscan.io/address/${profile.address}`}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="View on Etherscan"
+          title="View on Etherscan"
+          className="grid size-11 shrink-0 place-items-center rounded-full bg-fill text-ink transition-[background-color,scale] duration-150 ease-ios hover:bg-fill-strong active:scale-[0.96]"
+        >
+          <ArrowUpRightIcon className="size-5" />
+        </a>
       </section>
+
+      {isYou && (
+        <form action={signOut}>
+          <button
+            type="submit"
+            className="flex min-h-14 w-full items-center gap-3 rounded-card bg-surface px-5 text-left text-[1.0625rem] font-[650] tracking-title shadow-card transition-[background-color,scale] duration-150 ease-ios hover:bg-canvas active:scale-[0.98]"
+          >
+            <SignOutIcon className="size-5 text-muted" />
+            Sign out
+          </button>
+        </form>
+      )}
+
+      {viewerCash !== undefined && (
+        <ActionDock>
+          <SendSheet cashCents={viewerCash} brand={brandName()} recipient={profile.username} />
+        </ActionDock>
+      )}
     </div>
   );
 }

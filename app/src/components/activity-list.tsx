@@ -41,10 +41,7 @@ type ActivityListProps = {
 
 export function ActivityList({ entries, avatars }: ActivityListProps) {
   return (
-    <section aria-labelledby="activity-heading">
-      <h2 id="activity-heading" className="mb-3 px-1 text-[1.25rem] font-[650] tracking-title">
-        Activity
-      </h2>
+    <section aria-label="Recent activity">
       {entries.length === 0 ? (
         <p className="rounded-card bg-surface p-5 text-[0.9375rem] font-medium text-muted shadow-card">
           No activity yet. Trades and transfers show up here.

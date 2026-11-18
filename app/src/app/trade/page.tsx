@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { AutoRefresh } from "@/components/auto-refresh";
 import { HoldingsList } from "@/components/holdings-list";
 import { PortfolioSummary } from "@/components/portfolio-summary";
-import { PriceHeading } from "@/components/price-heading";
-import { TradePanel } from "@/components/trade-panel";
+import { TradeActions } from "@/components/trade-sheet";
 import { requireSessionUser } from "@/lib/auth/session";
 import { getDb } from "@/lib/db/connection";
 import { getEthPrice } from "@/lib/market/eth-price";
@@ -24,11 +23,8 @@ export default async function TradePage() {
       <AutoRefresh intervalMs={PRICE_REFRESH_MS} />
       <h1 className="sr-only">Trade</h1>
       <PortfolioSummary portfolio={portfolio} />
-      <section aria-label="Trade ETH" className="flex flex-col gap-5 rounded-card bg-surface p-4 shadow-card">
-        <PriceHeading price={price} />
-        <TradePanel cashCents={portfolio.cashCents} ethGwei={portfolio.ethGwei} priceCents={price.cents} />
-      </section>
-      <HoldingsList portfolio={portfolio} />
+      <HoldingsList portfolio={portfolio} price={price} />
+      <TradeActions cashCents={portfolio.cashCents} ethGwei={portfolio.ethGwei} priceCents={price.cents} />
     </div>
   );
 }

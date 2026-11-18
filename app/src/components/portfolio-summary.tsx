@@ -9,7 +9,7 @@ const TONES = {
 };
 
 // The balance hero, laid out like the Aave app's home: label, big number,
-// and a colored dot line for the change.
+// and one colored dot line for the change. PnL excludes transfers in and out.
 export function PortfolioSummary({ portfolio }: { portfolio: Portfolio }) {
   const tone = TONES[portfolio.pnlCents > 0 ? "up" : portfolio.pnlCents < 0 ? "down" : "flat"];
 
@@ -23,11 +23,13 @@ export function PortfolioSummary({ portfolio }: { portfolio: Portfolio }) {
       </p>
       <p className="mt-2.5 inline-flex items-center gap-2 text-[0.9375rem] font-semibold tabular-nums">
         <span aria-hidden className={`size-2.5 rounded-full ${tone.dot}`} />
-        <span className={tone.text}>
-          {formatSignedUsd(portfolio.pnlCents)} ({formatPercent(portfolio.pnlPercent)})
+        <span>
+          <span className={tone.text}>
+            {formatSignedUsd(portfolio.pnlCents)} ({formatPercent(portfolio.pnlPercent)})
+          </span>{" "}
+          <span className="font-medium text-muted">all time</span>
         </span>
       </p>
-      <p className="mt-0.5 text-[0.8125rem] font-medium text-muted">All-time PnL, excluding transfers</p>
     </section>
   );
 }

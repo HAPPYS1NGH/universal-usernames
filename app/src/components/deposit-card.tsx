@@ -3,8 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { formatWeiAsEth } from "@/lib/money";
 import { AnimatedNumber } from "./animated-number";
-import { QUIET_BUTTON } from "./control-styles";
-import { CopyButton } from "./copy-button";
+import { CopyText } from "./copy-text";
 import { ArrowUpRightIcon } from "./icons";
 
 const POLL_INTERVAL_MS = 10_000;
@@ -84,74 +83,82 @@ export function DepositCard({ address, ensName, qr }: DepositCardProps) {
   const secondsAgo = balance.checkedAt === null ? null : Math.max(0, Math.round((now - balance.checkedAt) / 1000));
   const recentDeposit = balance.lastDeposit && now - balance.lastDeposit.at < 60_000 ? balance.lastDeposit : null;
 
+  const status = checking
+    ? "Checking Ethereum…"
+    : balance.failed
+      ? "Couldn't reach Ethereum. Retrying…"
+      : `Updated ${secondsAgo === 0 ? "just now" : `${secondsAgo}s ago`}`;
+
+  // Receiving, after the Aave app's deposit sheet: the name first and big, the
+  // address second, and each one copies when tapped. Without an ENS name the
+  // address is the hero.
   return (
     <section aria-labelledby="deposit-heading" className="overflow-hidden rounded-card bg-surface shadow-card">
-      <div className="flex flex-col items-center p-5 text-center">
-        <h2 id="deposit-heading" className="text-[1.0625rem] font-[650] tracking-[-0.02em]">
-          Deposit ETH
+      <div className="flex flex-col items-center px-5 pt-5 pb-4 text-center">
+        <h2 id="deposit-heading" className="text-[0.9375rem] font-medium text-muted">
+          {ensName ? "Send ETH to" : "Send ETH on Ethereum to"}
         </h2>
-        <p className="mt-0.5 text-[0.9375rem] font-medium text-muted text-balance">
-          {ensName
-            ? "Send ETH from any ENS\u2011aware wallet to this name."
-            : "Send ETH on Ethereum mainnet to this address."}
-        </p>
-        {ensName && (
+        {ensName ? (
           <>
-            <div className="mt-4 w-full rounded-2xl bg-accent-tint px-4 py-3.5">
-              <p className="text-[0.8125rem] font-semibold text-accent-ink">Your ENS name</p>
-              <p className="mt-0.5 text-[1.75rem] leading-tight font-[750] tracking-[-0.03em] [overflow-wrap:anywhere]">
-                {ensName}
-              </p>
-            </div>
-            <div className="mt-2.5 grid w-full">
-              <CopyButton value={ensName} label="Copy name" />
-            </div>
-            <p className="mt-6 text-[0.9375rem] font-medium text-muted text-balance">
-              Or send on Ethereum mainnet to the address
-            </p>
+            <CopyText
+              value={ensName}
+              label={`Copy ${ensName}`}
+              iconClassName="size-5"
+              className="mt-1 px-1 text-[1.875rem] leading-tight font-[750] tracking-display"
+            />
+            <p className="mt-1 text-[0.875rem] font-medium text-muted">Works in any wallet that supports ENS.</p>
           </>
-        )}
-        <div className={ensName ? "mt-4" : "mt-5"}>{qr}</div>
-        <code className="mt-5 block max-w-[21ch] font-mono text-[1rem] leading-snug font-semibold break-all">
-          {address}
-        </code>
-        <div className="mt-4 grid w-full grid-cols-2 gap-2">
-          <CopyButton value={address} label="Copy" />
-          <a
-            href={`https://etherscan.io/address/${address}`}
-            target="_blank"
-            rel="noreferrer"
-            className={`${QUIET_BUTTON} pr-4 pl-5`}
+        ) : (
+          <CopyText
+            value={address}
+            label="Copy address"
+            className="mt-1.5 px-1 font-mono text-[1.0625rem] leading-snug font-semibold"
           >
-            Etherscan
-            <ArrowUpRightIcon className="size-4" />
-          </a>
-        </div>
+            <span className="block max-w-[21ch] break-all">{address}</span>
+          </CopyText>
+        )}
+        <div className="mt-4">{qr}</div>
+        {ensName && (
+          <div className="mt-3 flex items-center gap-1">
+            <CopyText
+              value={address}
+              label="Copy address"
+              className="px-1 font-mono text-[0.8125rem] leading-snug font-medium text-muted"
+            >
+              <span className="block max-w-[21ch] break-all">{address}</span>
+            </CopyText>
+            <EtherscanLink address={address} />
+          </div>
+        )}
+        {!ensName && (
+          <div className="mt-3">
+            <EtherscanLink address={address} />
+          </div>
+        )}
       </div>
 
       <div
         key={recentDeposit?.at}
-        className="border-t border-line px-5 pt-4 pb-5"
+        className="flex items-center justify-between gap-4 border-t border-line px-5 py-3.5"
         style={recentDeposit ? { animation: "flash-up 1.6s ease-out" } : undefined}
       >
-        <p className="text-[0.9375rem] font-medium text-muted">Onchain balance</p>
-        <p className="mt-1 text-[2.25rem] leading-tight font-bold tracking-[-0.03em] tabular-nums">
-          {balance.wei === null ? "–" : <AnimatedNumber value={Number(formatWeiAsEth(balance.wei))} maxFractionDigits={6} />}
-          <span className="ml-2 text-[1.25rem] font-semibold text-muted">ETH</span>
-        </p>
-        {recentDeposit && (
-          <p className="mt-3 inline-flex animate-[pop-in_320ms_var(--ease-ios)] rounded-full bg-up-soft px-4 py-2 text-[0.9375rem] font-semibold text-up">
-            +{formatWeiAsEth(recentDeposit.wei)} ETH received
+        <div className="min-w-0">
+          <p className="text-[0.8125rem] font-medium text-muted">Onchain balance</p>
+          <p className="text-[1.375rem] leading-tight font-bold tracking-title tabular-nums">
+            {balance.wei === null ? "–" : <AnimatedNumber value={Number(formatWeiAsEth(balance.wei))} maxFractionDigits={6} />}
+            <span className="ml-1.5 text-[0.9375rem] font-semibold text-muted">ETH</span>
+          </p>
+        </div>
+        {recentDeposit ? (
+          <p className="shrink-0 animate-[pop-in_320ms_var(--ease-ios)] rounded-full bg-up-soft px-3 py-1.5 text-[0.875rem] font-semibold text-up tabular-nums">
+            +{formatWeiAsEth(recentDeposit.wei)} ETH
+          </p>
+        ) : (
+          <p className="flex shrink-0 items-center gap-1.5 text-[0.8125rem] font-medium text-muted tabular-nums" aria-live="polite">
+            <span className={`size-2 rounded-full ${balance.failed ? "bg-warn" : "animate-pulse bg-up-dot"}`} />
+            {status}
           </p>
         )}
-        <p className="mt-2 flex items-center gap-2 text-[0.8125rem] font-medium text-muted tabular-nums" aria-live="polite">
-          <span className={`size-2 rounded-full ${balance.failed ? "bg-warn" : "animate-pulse bg-up-dot"}`} />
-          {checking
-            ? "Checking Ethereum…"
-            : balance.failed
-              ? "Couldn't reach Ethereum. Retrying…"
-              : `Updated ${secondsAgo === 0 ? "just now" : `${secondsAgo}s ago`}`}
-        </p>
       </div>
       <div className="h-0.5">
         {!checking && (
@@ -163,5 +170,20 @@ export function DepositCard({ address, ensName, qr }: DepositCardProps) {
         )}
       </div>
     </section>
+  );
+}
+
+function EtherscanLink({ address }: { address: string }) {
+  return (
+    <a
+      href={`https://etherscan.io/address/${address}`}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="View on Etherscan"
+      title="View on Etherscan"
+      className="grid size-9 shrink-0 place-items-center rounded-full text-muted transition-[background-color,color] duration-150 ease-out hover:bg-fill hover:text-ink"
+    >
+      <ArrowUpRightIcon className="size-4" />
+    </a>
   );
 }

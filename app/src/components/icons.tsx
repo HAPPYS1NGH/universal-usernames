@@ -170,3 +170,20 @@ export function SearchIcon(props: IconProps) {
     </StrokeIcon>
   );
 }
+
+export function ClockIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <circle cx="12" cy="12" r="8.25" />
+      <path d="M12 7.5V12l3 2" />
+    </StrokeIcon>
+  );
+}
+
+export function SendIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M12 19V5M6 11l6-6 6 6" />
+    </StrokeIcon>
+  );
+}

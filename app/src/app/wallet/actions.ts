@@ -28,6 +28,7 @@ export async function sendToUsername(_previous: FormState, formData: FormData): 
   const result = sendCash(getDb(), { fromUserId: user.id, toUsername: recipient.username, amountCents });
   if (!result.ok) return { status: "error", message: SEND_ERRORS[result.reason] };
 
-  revalidatePath("/wallet");
+  // Balances show on the wallet, the leaderboard and both profiles.
+  revalidatePath("/", "layout");
   return { status: "success", message: `Sent ${formatUsd(amountCents)} to @${result.recipientUsername}.` };
 }

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { TabBar } from "@/components/nav-links";
+import { PhoneShell } from "@/components/phone-shell";
 import { SiteHeader } from "@/components/site-header";
 import { getSessionUser } from "@/lib/auth/session";
 import { getAvatarChoice } from "@/lib/avatars/avatar-store";
@@ -16,10 +17,10 @@ export function generateMetadata(): Metadata {
   };
 }
 
-// Room below the content for the floating tab bar and the phone's home indicator.
+// Room below the content for the floating tab bar and the home indicator.
 const BOTTOM_PADDING = {
-  withTabBar: "pb-[calc(7.5rem_+_env(safe-area-inset-bottom))]",
-  plain: "pb-[calc(2.5rem_+_env(safe-area-inset-bottom))]",
+  withTabBar: "pb-[calc(7rem_+_var(--inset-bottom))]",
+  plain: "pb-[calc(2.5rem_+_var(--inset-bottom))]",
 };
 
 export const viewport: Viewport = {
@@ -38,15 +39,15 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
   return (
     <html lang="en">
-      <body className="min-h-dvh font-sans">
-        {/* Phone-width app column, centered on the cream ground on wide screens. */}
-        <div className="mx-auto flex min-h-dvh w-full max-w-app flex-col">
-          <SiteHeader user={user} avatar={avatar} />
-          <main className={`flex-1 px-5 pt-2 ${user ? BOTTOM_PADDING.withTabBar : BOTTOM_PADDING.plain}`}>
-            {children}
-          </main>
-          {user && <TabBar />}
-        </div>
+      <body className="font-sans">
+        <PhoneShell tabBar={user && <TabBar />}>
+          <div className="mx-auto flex min-h-full w-full max-w-app flex-col">
+            <SiteHeader user={user} avatar={avatar} />
+            <main className={`flex-1 px-5 pt-2 ${user ? BOTTOM_PADDING.withTabBar : BOTTOM_PADDING.plain}`}>
+              {children}
+            </main>
+          </div>
+        </PhoneShell>
       </body>
     </html>
   );

@@ -11,7 +11,7 @@ const TABS = [
 ];
 
 // Floating tab bar for signed-in users: a white pill docked above the home
-// indicator, inside the app column.
+// indicator. `fixed` pins it to the phone screen, which contains it (globals.css).
 export function TabBar() {
   const pathname = usePathname();
   const activeIndex = TABS.findIndex((tab) => tab.href === pathname);
@@ -19,7 +19,7 @@ export function TabBar() {
   return (
     <nav
       aria-label="Main"
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-20 mx-auto w-full max-w-app px-5 pb-[calc(0.75rem_+_env(safe-area-inset-bottom))]"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-20 mx-auto w-full max-w-app px-5 pb-[calc(0.5rem_+_var(--inset-bottom))]"
     >
       <ul className="pointer-events-auto relative grid grid-cols-3 rounded-full bg-surface/95 p-1.5 shadow-dock backdrop-blur-lg">
         {/* One pill slides to the active tab. Hidden on pages outside the tabs, like profiles. */}

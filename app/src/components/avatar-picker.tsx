@@ -143,7 +143,7 @@ export function AvatarPicker({ username, current, generated, children }: AvatarP
           key={step}
           data-move={move}
           // Every step has the same height, so the sheet never jumps while a step slides in.
-          className="flex h-[min(38rem,calc(100dvh-3rem))] min-h-0 flex-col data-[move=back]:animate-[step-back_220ms_var(--ease-ios)] data-[move=forward]:animate-[step-forward_280ms_var(--ease-ios)]"
+          className="flex h-[min(38rem,calc(var(--screen-h)-3rem))] min-h-0 flex-col data-[move=back]:animate-[step-back_220ms_var(--ease-ios)] data-[move=forward]:animate-[step-forward_280ms_var(--ease-ios)]"
         >
           {step === "source" && (
             <>

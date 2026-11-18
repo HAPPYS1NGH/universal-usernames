@@ -11,6 +11,7 @@
      ground; neutrals carry the ground's warm hue so grays don't read blue.
      Every body-text pair below clears 4.5:1. */
   --color-canvas: oklch(0.971 0.007 85); /* cream ground, #f8f5f0 (Aave: #f7f6f6) */
+  --color-stage: oklch(0.93 0.009 85); /* desktop ground behind the phone frame */
   --color-surface: oklch(1 0 0);
   --color-fill: oklch(0.955 0.006 85); /* controls on white: tracks, chips, fields */
   --color-fill-strong: oklch(0.925 0.008 85); /* pressed or hovered fill */
@@ -57,8 +58,7 @@
   --tracking-display: -0.025em;
   --tracking-title: -0.02em;
 
-  /* Width of the phone-sized app column. In rem, so it grows with the root
-     size on large screens (see html below). */
+  /* Width of the phone-sized app column on real phones. */
   --container-app: 27rem;
 }
 
@@ -74,14 +74,6 @@ html {
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
-}
-
-/* Projector and desktop: scale the whole app up so it reads from the back of
-   the room. Everything is sized in rem, so the layout keeps its proportions. */
-@media (min-width: 64rem) and (min-height: 50rem) {
-  html {
-    font-size: 18px;
-  }
 }
 
 /* `html body` outranks the plain `body` rule that Next's built-in error pages
@@ -165,42 +157,188 @@ html body {
   }
 }
 
-/* Bottom sheet (components/bottom-sheet.tsx): a native <dialog> that rises on
-   the iOS curve and leaves faster, accelerating away. allow-discrete keeps it
-   in the top layer while it slides out; browsers without it just close. */
-.bottom-sheet {
-  translate: 0 100%;
-  transition:
-    translate 200ms cubic-bezier(0.4, 0, 1, 1),
-    overlay 200ms allow-discrete,
-    display 200ms allow-discrete;
+/* Phone shell (components/phone-shell.tsx). On a desktop the app sits in an
+   iPhone frame: a 390×844 screen in a 12px bezel, scaled to fit the window, so
+   it reads the same on a laptop and a projector. On a real phone the frame
+   goes away and the screen fills the viewport. Keep the handheld media query
+   in sync with HANDHELD_QUERY in phone-shell.tsx. */
+.stage {
+  --phone-w: 414px;
+  --phone-h: 868px;
+  --phone-pad: 40px;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--phone-pad);
+  /* clip, not hidden: a hidden box can still be scrolled by scrollIntoView,
+     which would shift the phone. Same for .screen below. */
+  overflow: clip;
+  background: var(--color-stage);
 }
-.bottom-sheet[open] {
+
+/* Both axes are definite, so the size container has a real block size. */
+.frame-fit {
+  position: relative;
+  container-type: size;
+  --fit-w: min(
+    var(--phone-w),
+    calc(100vw - var(--phone-pad) * 2),
+    calc((100dvh - var(--phone-pad) * 2) * var(--phone-w) / var(--phone-h))
+  );
+  width: var(--fit-w);
+  height: calc(var(--fit-w) * var(--phone-h) / var(--phone-w));
+}
+
+.frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--phone-w);
+  height: var(--phone-h);
+  padding: 12px;
+  border-radius: 56px;
+  background: #050505;
+  box-shadow:
+    0 0 0 2px #2a2a2e,
+    0 30px 80px oklch(0 0 0 / 0.28);
+  transform: scale(calc(100cqw / var(--phone-w)));
+  transform-origin: top left;
+}
+
+/* Layout and paint containment make the screen the containing block for
+   fixed descendants and clip them, so the tab bar and sheets stay inside it. */
+.screen {
+  --screen-h: 844px;
+  --inset-top: 54px; /* status bar */
+  --inset-bottom: 22px; /* home indicator */
+  position: relative;
+  width: 390px;
+  height: var(--screen-h);
+  border-radius: 44px;
+  overflow: clip;
+  contain: layout paint;
+  isolation: isolate;
+  background: var(--color-canvas);
+}
+
+.screen-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.screen-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.status {
+  position: absolute;
+  z-index: 30;
+  inset: 0 0 auto;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 34px 0 44px;
+  pointer-events: none;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+.status-island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  width: 122px;
+  height: 36px;
+  margin-left: -61px;
+  border-radius: 20px;
+  background: #000;
+}
+.home-bar {
+  position: absolute;
+  z-index: 40;
+  left: 50%;
+  bottom: 8px;
+  width: 134px;
+  height: 5px;
+  margin-left: -67px;
+  border-radius: 3px;
+  background: oklch(0.2 0 0 / 0.85);
+  pointer-events: none;
+}
+
+@media (hover: none) and (pointer: coarse), (max-height: 480px) and (max-width: 1024px) {
+  .stage {
+    padding: 0;
+    background: var(--color-canvas);
+  }
+  .frame-fit {
+    width: 100%;
+    height: 100dvh;
+  }
+  .frame {
+    position: static;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    transform: none;
+  }
+  .screen {
+    --screen-h: 100dvh;
+    --inset-top: env(safe-area-inset-top);
+    --inset-bottom: env(safe-area-inset-bottom);
+    width: 100%;
+    border-radius: 0;
+  }
+  .status,
+  .home-bar {
+    display: none;
+  }
+}
+
+/* Bottom sheet (components/bottom-sheet.tsx). The <dialog> covers the screen
+   and holds a scrim and the sheet. The sheet rises on the iOS curve and leaves
+   faster, accelerating away; allow-discrete keeps the dialog rendered while it
+   does. */
+.sheet-layer {
+  transition:
+    display 200ms allow-discrete,
+    overlay 200ms allow-discrete;
+}
+.sheet-layer::backdrop {
+  background: transparent;
+}
+.sheet-scrim {
+  background: oklch(0.2 0.01 85 / 0);
+  transition: background-color 200ms ease-out;
+}
+.sheet-layer[open] .sheet-scrim {
+  background: oklch(0.2 0.01 85 / 0.42);
+}
+.sheet-panel {
+  translate: 0 100%;
+  transition: translate 200ms cubic-bezier(0.4, 0, 1, 1);
+}
+.sheet-layer[open] .sheet-panel {
   translate: 0 0;
   transition-duration: 300ms;
   transition-timing-function: var(--ease-ios);
 }
 @starting-style {
-  .bottom-sheet[open] {
+  .sheet-layer[open] .sheet-scrim {
+    background: oklch(0.2 0.01 85 / 0);
+  }
+  .sheet-layer[open] .sheet-panel {
     translate: 0 100%;
   }
 }
-.bottom-sheet::backdrop {
-  background: oklch(0.2 0.01 85 / 0);
-  transition:
-    background-color 200ms ease-out,
-    overlay 200ms allow-discrete,
-    display 200ms allow-discrete;
-}
-.bottom-sheet[open]::backdrop {
-  background: oklch(0.2 0.01 85 / 0.42);
-}
-@starting-style {
-  .bottom-sheet[open]::backdrop {
-    background: oklch(0.2 0.01 85 / 0);
-  }
-}
-html:has(.bottom-sheet[open]) {
+.screen:has(.sheet-layer[open]) .screen-scroll {
   overflow: hidden;
 }
 
@@ -240,16 +378,17 @@ html:has(.bottom-sheet[open]) {
       opacity: 0;
     }
   }
-  .bottom-sheet,
-  .bottom-sheet[open] {
+  .sheet-panel,
+  .sheet-layer[open] .sheet-panel {
     translate: 0 0;
-    transition-property: opacity, overlay, display;
-  }
-  .bottom-sheet:not([open]) {
     opacity: 0;
+    transition: opacity 200ms ease-out;
+  }
+  .sheet-layer[open] .sheet-panel {
+    opacity: 1;
   }
   @starting-style {
-    .bottom-sheet[open] {
+    .sheet-layer[open] .sheet-panel {
       translate: 0 0;
       opacity: 0;
     }

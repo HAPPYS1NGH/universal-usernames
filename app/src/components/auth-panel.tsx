@@ -12,14 +12,11 @@ type Mode = "sign-up" | "sign-in";
 type AuthPanelProps = {
   // Starting cash, already formatted, e.g. "$10,000".
   startingCash: string;
-  // ENS parent name, e.g. "tradepit.eth", or null when the app has none.
-  ensParent: string | null;
 };
 
 // One form, after the Aave app's onboarding: a heading, one line, the fields,
-// and the button at the bottom in thumb reach. Signing up shows the name
-// forming as you type, e.g. "@happy.tradepit.eth".
-export function AuthPanel({ startingCash, ensParent }: AuthPanelProps) {
+// and the button at the bottom in thumb reach.
+export function AuthPanel({ startingCash }: AuthPanelProps) {
   const [mode, setMode] = useState<Mode>("sign-up");
   // Keyed so switching starts with a clean form and no stale error.
   return (
@@ -27,18 +24,16 @@ export function AuthPanel({ startingCash, ensParent }: AuthPanelProps) {
       key={mode}
       mode={mode}
       startingCash={startingCash}
-      ensParent={ensParent}
       onSwitch={() => setMode(mode === "sign-up" ? "sign-in" : "sign-up")}
     />
   );
 }
 
-function AuthForm({ mode, startingCash, ensParent, onSwitch }: AuthPanelProps & { mode: Mode; onSwitch: () => void }) {
+function AuthForm({ mode, startingCash, onSwitch }: AuthPanelProps & { mode: Mode; onSwitch: () => void }) {
   const [state, formAction] = useActionState(mode === "sign-up" ? signUp : signIn, IDLE_FORM_STATE);
   // Controlled so it survives React's form reset after a failed attempt.
   const [username, setUsername] = useState("");
   const isSignUp = mode === "sign-up";
-  const suffix = isSignUp && ensParent ? `.${ensParent}` : null;
 
   return (
     <form action={formAction} className="flex flex-col gap-4 pt-6">
@@ -48,7 +43,7 @@ function AuthForm({ mode, startingCash, ensParent, onSwitch }: AuthPanelProps & 
         </h1>
         <p className="mt-2 text-[1.0625rem] leading-snug font-medium text-muted text-pretty">
           {isSignUp
-            ? `Start with ${startingCash} of demo cash.${ensParent ? " Your username works as a wallet address." : ""}`
+            ? `Start with ${startingCash} of demo cash.`
             : "Sign in with your username and password."}
         </p>
       </div>
@@ -57,37 +52,20 @@ function AuthForm({ mode, startingCash, ensParent, onSwitch }: AuthPanelProps & 
         <span className="px-1 text-[0.9375rem] font-semibold">Username</span>
         <span className={`${FIELD} overflow-hidden`}>
           <span className={FIELD_AFFIX}>@</span>
-          {/* The hidden copy sizes the input to its text, so the suffix follows the cursor. */}
-          <span className={`grid min-w-0 ${suffix ? "" : "flex-1"}`}>
-            <span aria-hidden className="invisible col-start-1 row-start-1 overflow-hidden text-[1.0625rem] font-semibold tracking-[-0.01em] whitespace-pre">
-              {username || "happy"}
-            </span>
-            <input
-              name="username"
-              required
-              autoFocus
-              autoComplete="username"
-              autoCapitalize="none"
-              spellCheck={false}
-              minLength={3}
-              maxLength={20}
-              placeholder="happy"
-              // An input's default width (about 20 characters) would push the
-              // suffix out; size 1 lets the hidden copy above set the width.
-              size={1}
-              value={username}
-              onChange={(event) => setUsername(event.target.value)}
-              className={`${FIELD_INPUT} col-start-1 row-start-1`}
-            />
-          </span>
-          {suffix && (
-            <span
-              aria-hidden
-              className={`-ml-1 truncate text-[1.0625rem] font-semibold tracking-[-0.01em] transition-colors duration-150 ease-out ${username ? "text-accent-ink" : "text-faint"}`}
-            >
-              {suffix}
-            </span>
-          )}
+          <input
+            name="username"
+            required
+            autoFocus
+            autoComplete="username"
+            autoCapitalize="none"
+            spellCheck={false}
+            minLength={3}
+            maxLength={20}
+            placeholder="happy"
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
+            className={FIELD_INPUT}
+          />
         </span>
         {isSignUp && (
           <span className="hidden px-1 text-[0.8125rem] font-medium text-muted group-focus-within:block">

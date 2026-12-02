@@ -1,5 +1,5 @@
-// Sets the display name a user's ENS name shows, such as "Happy" for
-// happy.tradepit.eth. Pass an empty name to clear it.
+// Sets the display name shown for a user, such as "Happy" for @happy. Pass an
+// empty name to clear it.
 //
 // Usage: pnpm user:display-name <username> <display name>
 

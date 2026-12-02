@@ -19,7 +19,7 @@ type SeedTrade = { hoursAgo: number; side: TradeSide; usd: number | "max"; price
 type SeedTransfer = { hoursAgo: number; to: string; usd: number };
 type SeedTrader = {
   username: string;
-  // Invented names. They are what wallets show once the username resolves on ENS.
+  // Invented names, shown in lists and on profile pages.
   displayName: string;
   // From the allowlists in emoji-catalog.ts.
   avatar: EmojiAvatar;

@@ -7,7 +7,7 @@ type CopyTextProps = {
   value: string;
   // What to show; defaults to the value itself.
   children?: ReactNode;
-  // Accessible name, e.g. "Copy ENS name".
+  // Accessible name, e.g. "Copy address".
   label: string;
   className?: string;
   iconClassName?: string;

@@ -22,7 +22,7 @@
   --color-accent: oklch(0.56 0.18 283); /* Aave's purple, deep enough for white labels */
   --color-accent-hover: oklch(0.51 0.175 283);
   --color-accent-soft: oklch(0.925 0.032 291);
-  --color-accent-tint: oklch(0.955 0.02 291); /* solid tint for the ENS name and your own row */
+  --color-accent-tint: oklch(0.955 0.02 291); /* solid tint for your own row */
   --color-accent-ink: oklch(0.42 0.16 283);
   --color-lavender: oklch(0.72 0.149 282); /* Aave #9897ff, decoration only */
   --color-up: oklch(0.51 0.14 152);

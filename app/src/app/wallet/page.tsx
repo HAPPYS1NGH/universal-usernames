@@ -8,6 +8,7 @@ import { brandName } from "@/lib/config";
 import { getDb } from "@/lib/db/connection";
 import { getEthPrice } from "@/lib/market/eth-price";
 import { getPortfolio } from "@/lib/portfolio/portfolio-queries";
+import { ensNameFor } from "@/lib/profiles/ens-name";
 import { getWalletAddress } from "@/lib/wallet/embedded-wallet";
 
 export const metadata: Metadata = { title: "Wallet" };
@@ -26,7 +27,7 @@ export default async function WalletPage() {
   return (
     <div className="flex flex-col gap-4 pt-1">
       <h1 className="sr-only">Wallet</h1>
-      <DepositCard address={address} qr={<AddressQr address={address} />} />
+      <DepositCard address={address} ensName={ensNameFor(user.username)} qr={<AddressQr address={address} />} />
       <ActionDock>
         <SendSheet cashCents={portfolio.cashCents} brand={brandName()} />
       </ActionDock>

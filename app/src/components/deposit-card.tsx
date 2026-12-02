@@ -19,13 +19,16 @@ async function fetchBalanceWei(): Promise<bigint> {
 
 type DepositCardProps = {
   address: string;
+  // The user's ENS name, or null when the app has no ENS parent name.
+  ensName: string | null;
   // Rendered on the server, so the QR encoder never ships to the browser.
   qr: ReactNode;
 };
 
-// Your address: the hex address, with the QR and the onchain balance. The balance polls quietly; a deposit rolls
+// Your address: the ENS name when there is one, else the hex address, with
+// the QR and the onchain balance. The balance polls quietly; a deposit rolls
 // the number and shows what arrived.
-export function DepositCard({ address, qr }: DepositCardProps) {
+export function DepositCard({ address, ensName, qr }: DepositCardProps) {
   const [wei, setWei] = useState<bigint | null>(null);
   const [failed, setFailed] = useState(false);
   const [deposit, setDeposit] = useState<Deposit | null>(null);
@@ -69,14 +72,32 @@ export function DepositCard({ address, qr }: DepositCardProps) {
         <h2 id="deposit-heading" className="text-[0.9375rem] font-medium text-muted">
           Your address
         </h2>
-        <CopyText
-          value={address}
-          label="Copy address"
-          className="mt-1.5 px-1 font-mono text-[1.0625rem] leading-snug font-semibold"
-        >
-          <span className="block max-w-[21ch] break-all">{address}</span>
-        </CopyText>
+        {ensName ? (
+          <CopyText
+            value={ensName}
+            label={`Copy ${ensName}`}
+            iconClassName="size-5"
+            className="mt-1 px-1 text-[1.75rem] leading-tight font-[750] tracking-display"
+          />
+        ) : (
+          <CopyText
+            value={address}
+            label="Copy address"
+            className="mt-1.5 px-1 font-mono text-[1.0625rem] leading-snug font-semibold"
+          >
+            <span className="block max-w-[21ch] break-all">{address}</span>
+          </CopyText>
+        )}
         <div className="mt-5">{qr}</div>
+        {ensName && (
+          <CopyText
+            value={address}
+            label="Copy hex address"
+            className="mt-4 px-1 font-mono text-[0.8125rem] leading-snug font-medium text-muted"
+          >
+            <span className="block max-w-[21ch] break-all">{address}</span>
+          </CopyText>
+        )}
       </div>
 
       <div

@@ -16,6 +16,7 @@ import { getDb } from "@/lib/db/connection";
 import { getEthPrice } from "@/lib/market/eth-price";
 import { formatPercent, formatUsd } from "@/lib/money";
 import { getPortfolio } from "@/lib/portfolio/portfolio-queries";
+import { ensNameFor } from "@/lib/profiles/ens-name";
 import { getPublicProfile } from "@/lib/profiles/public-profile";
 
 export async function generateMetadata({ params }: PageProps<"/u/[username]">): Promise<Metadata> {
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/u/[username]">): 
 }
 
 // Public profile, laid out like the Aave app's: the avatar and name centered,
-// the @handle right under it, then the numbers in a white card. On your own
+// the ENS name right under it, then the numbers in a white card. On your own
 // profile the avatar opens the avatar picker and sign-out lives here; on
 // someone else's, Send cash is the one action.
 export default async function ProfilePage({ params }: PageProps<"/u/[username]">) {
@@ -34,6 +35,7 @@ export default async function ProfilePage({ params }: PageProps<"/u/[username]">
   const price = await getEthPrice();
   const profile = getPublicProfile(getDb(), username, price.cents);
   if (!profile) notFound();
+  const ensName = ensNameFor(profile.username);
   const viewer = await getSessionUser();
   const isYou = viewer?.username === profile.username;
   const viewerCash = viewer && !isYou ? getPortfolio(getDb(), viewer.id, price.cents)?.cashCents : undefined;
@@ -61,10 +63,10 @@ export default async function ProfilePage({ params }: PageProps<"/u/[username]">
         <h1 className="mt-3 text-[1.625rem] leading-tight font-[750] tracking-display [overflow-wrap:anywhere]">
           {profile.displayName ?? `@${profile.username}`}
         </h1>
-        {/* The handle under the display name, when there is one. */}
-        {profile.displayName && (
+        {/* The handle under the name: the ENS name when there is one. */}
+        {(ensName || profile.displayName) && (
           <p className="mt-0.5 text-[1.0625rem] font-medium text-muted [overflow-wrap:anywhere]">
-            @{profile.username}
+            {ensName ?? `@${profile.username}`}
           </p>
         )}
       </header>

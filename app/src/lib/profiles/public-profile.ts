@@ -4,8 +4,8 @@ import type { Db } from "@/lib/db/connection";
 import { getLeaderboard } from "@/lib/portfolio/portfolio-queries";
 import { getWalletAddress } from "@/lib/wallet/embedded-wallet";
 
-// Everything about a user that is safe to show on a public profile page, so
-// nothing private (keys, cash, trades) belongs here.
+// Everything about a user that is safe to publish. ENS makes these values
+// public anyway, so nothing private (keys, cash, trades) belongs here.
 export type PublicProfile = {
   username: string;
   displayName: string | null;

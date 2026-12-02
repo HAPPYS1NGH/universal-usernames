@@ -6,14 +6,14 @@ import { getDb } from "@/lib/db/connection";
 import { renderAvatarSvg, renderEmojiAvatarSvg } from "@/lib/profiles/avatar-svg";
 
 const HEADERS = {
-  // Avatars change when users pick a new one. The app versions the URL it
-  // renders (?v=), so this short max-age only matters for the bare URL.
+  // Avatars change when users pick a new one. The adapter versions the URL it
+  // publishes (?v=), so this short max-age only matters for the bare URL.
   "Cache-Control": "public, max-age=300",
   "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'",
   "X-Content-Type-Options": "nosniff",
 };
 
-// A user's avatar as an image: the uploaded photo,
+// The avatar ENS points at, as an image for every user: the uploaded photo,
 // the chosen emoji drawn as SVG, or the generated SVG for everyone else.
 export async function GET(_request: Request, context: RouteContext<"/api/avatar/[label]">) {
   const { label } = await context.params;

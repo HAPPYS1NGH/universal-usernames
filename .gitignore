@@ -22,14 +22,6 @@ next-env.d.ts
 *.db-shm
 data/
 
-# foundry
-contracts/cache/
-contracts/out/
-# forge script logs on every chain, dry runs included: each reader deploys their own resolver.
-contracts/broadcast/
-contracts/lib/
-contracts/dependencies/
-
 # misc
 .DS_Store
 *.log

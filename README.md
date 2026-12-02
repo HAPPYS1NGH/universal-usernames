@@ -1,6 +1,6 @@
-# Universal usernames with Namespace: before
+# Universal usernames with Namespace: after
 
-Tradepit, a demo app whose usernames only exist inside it. This is the "before" state for [Namespace Universal Usernames](https://docs.namespace.ninja/developer-guide/guide/universal-usernames).
+Tradepit, a demo app whose usernames resolve on ENS through [Namespace Universal Usernames](https://docs.namespace.ninja/developer-guide/guide/universal-usernames).
 
 | Branch | What it has |
 | --- | --- |
@@ -59,7 +59,7 @@ The database is created on first use at `app/data/app.db`. It holds encrypted wa
 5. On **Wallet**, send $25 to `@nora`. It works because both usernames live in this app.
 6. Still on **Wallet**, look at **Deposit ETH**. To fund this account from MetaMask you have to scan the QR code or copy the hex address. Send a small amount on mainnet and watch the onchain balance update; it refreshes every 10 seconds.
 
-Step 6 is the problem `namespace-after` solves.
+Step 6 is the problem the rest of this README solves.
 
 ## Commands
 
@@ -99,3 +99,54 @@ docker exec tradepit node scripts/seed.cjs   # optional: the demo traders
 Why absolute: `server.js` switches to its own folder when it starts, so a relative path quietly creates a new, empty database inside the container. That's also why `app/.env` can't go to `--env-file` as is: its `DATABASE_PATH` is relative.
 
 The container runs as the `node` user (uid 1000), and the volume must be writable by it. The image has no tsx. The seed script is bundled as `scripts/seed.cjs` instead: run it inside the app container, like the `docker exec` line above.
+
+## Universal usernames through Namespace
+
+Two pieces turn `happy` into `happy.tradepit.eth`. Namespace runs the CCIP-Read gateway and the resolver; this repo only answers lookups.
+
+1. **The app publishes ENS records.** `GET /api/ens/{label}` returns the wallet address, the display name and a few text records. It's public, read-only and returns only what ENS will make public anyway.
+2. **The adapter turns them into a Namespace profile.** `adapter/` serves `GET /{username}` in the [Universal Usernames](https://docs.namespace.ninja/developer-guide/guide/universal-usernames) profile format. See [`adapter/README.md`](adapter/README.md).
+
+```sh
+curl -s http://localhost:3000/api/ens/maya
+```
+
+```json
+{
+  "name": "maya",
+  "displayName": "Maya Okafor",
+  "address": "0xC4E135d0B6F041DFB342cf94E0C4123f7304cb5e",
+  "texts": {
+    "description": "Rank #1 on Tradepit · +25.6% PnL",
+    "url": "http://localhost:3000/u/maya",
+    "avatar": "http://localhost:3000/api/avatar/maya?v=1793773208716"
+  }
+}
+```
+
+| Response | When |
+| --- | --- |
+| `200` with the body above, `Cache-Control: public, max-age=30` | The username exists |
+| `404 {"error":"not_found"}` | Valid label, no such user |
+| `400 {"error":"invalid_label"}` | The label breaks the username rules (3 to 20 characters, `a-z`, `0-9`, single inner hyphens, not reserved) |
+
+### Connect it to Namespace
+
+1. Run the app and the adapter on public HTTPS URLs. Set `APP_URL` to the app's URL, and `TRADEPIT_API_URL` in `adapter/.env` to the same URL.
+2. In the [Namespace App](https://app.namespace.ninja/universal-usernames), pick your parent name (for example `tradepit.eth`) and set the endpoint URL to the adapter's URL. Add a bearer token if you set `ENDPOINT_TOKEN`.
+3. Use **Test username** with a seeded trader such as `maya`.
+4. Set `ENS_PARENT_NAME=tradepit.eth` in `app/.env` and restart the app.
+
+### What changes in the UI
+
+With `ENS_PARENT_NAME` set:
+
+- Sign-up shows the name forming as you type, `@happy.tradepit.eth`.
+- **Wallet → Your address** leads with `happy.tradepit.eth` and shows the hex address under the QR code.
+- Profile pages show the ENS name under the display name.
+
+Now MetaMask can send to `happy.tradepit.eth` instead of a 42-character address.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `ENS_PARENT_NAME` | unset | Parent ENS name connected to Namespace. When unset, the UI looks like `namespace-before` |
